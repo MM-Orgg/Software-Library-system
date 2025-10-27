@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>InMemoryAuthService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Library Management System</a> &gt; <a href="index.source.html" class="el_package">edu.univ.lms.service.impl</a> &gt; <span class="el_source">InMemoryAuthService.java</span></div><h1>InMemoryAuthService.java</h1><pre class="source lang-java linenums">package edu.univ.lms.service.impl;
+
+import edu.univ.lms.domain.User;
+import edu.univ.lms.service.AuthService;
+import java.util.*;
+
+public class InMemoryAuthService implements AuthService {
+<span class="fc" id="L8">  private final Map&lt;String,String&gt; creds = new HashMap&lt;&gt;();</span>
+<span class="fc" id="L9">  private final Map&lt;String,User&gt; users = new HashMap&lt;&gt;();</span>
+<span class="fc" id="L10">  private final Set&lt;String&gt; sessions = new HashSet&lt;&gt;();</span>
+
+<span class="fc" id="L12">  public InMemoryAuthService() {</span>
+<span class="fc" id="L13">    creds.put(&quot;admin&quot;,&quot;admin123&quot;);</span>
+<span class="fc" id="L14">    users.put(&quot;admin&quot;, new User(&quot;admin&quot;,&quot;ADMIN&quot;));</span>
+<span class="fc" id="L15">  }</span>
+
+  @Override public User login(String u, String p) {
+<span class="fc bfc" id="L18" title="All 2 branches covered.">    if (!Objects.equals(creds.get(u), p)) throw new IllegalArgumentException(&quot;Invalid credentials&quot;);</span>
+<span class="fc" id="L19">    sessions.add(u);</span>
+<span class="fc" id="L20">    return users.get(u);</span>
+  }
+
+<span class="fc" id="L23">  @Override public void logout(String u) { sessions.remove(u); }</span>
+
+<span class="fc" id="L25">  @Override public boolean isLoggedIn(String u) { return sessions.contains(u); }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

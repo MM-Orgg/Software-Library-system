@@ -1,0 +1,7 @@
+edu\univ\lms\App.class
+edu\univ\lms\service\impl\InMemoryLibraryService.class
+edu\univ\lms\domain\Book.class
+edu\univ\lms\service\impl\InMemoryAuthService.class
+edu\univ\lms\service\AuthService.class
+edu\univ\lms\domain\User.class
+edu\univ\lms\service\LibraryService.class
