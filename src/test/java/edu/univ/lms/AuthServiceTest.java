@@ -1,22 +1,36 @@
 package edu.univ.lms;
 
+import edu.univ.lms.domain.User;
+import edu.univ.lms.repository.UserRepository;
 import edu.univ.lms.service.AuthService;
 import edu.univ.lms.service.impl.InMemoryAuthService;
 import org.junit.jupiter.api.Test;
+
 import static org.junit.jupiter.api.Assertions.*;
 
-class AuthServiceTest {
-  @Test void login_success_and_logout() {
-    AuthService s = new InMemoryAuthService();
-    var user = s.login("admin","admin123");
-    assertTrue(user.isAdmin());
-    assertTrue(s.isLoggedIn("admin"));
-    s.logout("admin");
-    assertFalse(s.isLoggedIn("admin"));
+public class AuthServiceTest {
+
+  @Test
+  void testLoginSuccess() {
+    UserRepository repo = new UserRepository();
+    AuthService svc = new InMemoryAuthService(repo);
+
+    User u = new User("admin", "1234", "ADMIN");
+    repo.add(u);
+
+    User result = svc.login("admin", "1234");
+
+    assertNotNull(result);
+    assertEquals("admin", result.getUsername());
   }
 
-  @Test void login_fail() {
-    AuthService s = new InMemoryAuthService();
-    assertThrows(IllegalArgumentException.class, () -> s.login("admin","wrong"));
+  @Test
+  void testLoginFail() {
+    UserRepository repo = new UserRepository();
+    AuthService svc = new InMemoryAuthService(repo);
+
+    User result = svc.login("notExist", "1234");
+
+    assertNull(result);
   }
 }

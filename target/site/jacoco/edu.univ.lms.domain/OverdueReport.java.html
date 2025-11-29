@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>OverdueReport.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Library Management System</a> &gt; <a href="index.source.html" class="el_package">edu.univ.lms.domain</a> &gt; <span class="el_source">OverdueReport.java</span></div><h1>OverdueReport.java</h1><pre class="source lang-java linenums">package edu.univ.lms.domain;
+
+import java.util.List;
+
+/**
+ * Represents a detailed overdue report for a specific user.
+ * &lt;p&gt;
+ * An {@code OverdueReport} includes:
+ * &lt;ul&gt;
+ *     &lt;li&gt;The user who owns the overdue items&lt;/li&gt;
+ *     &lt;li&gt;A list of all {@link Borrowing} entries that are overdue&lt;/li&gt;
+ *     &lt;li&gt;The total accumulated fine in NIS&lt;/li&gt;
+ * &lt;/ul&gt;
+ * This class is used by the reminder system and during admin checks.
+ * &lt;/p&gt;
+ *
+ * @author Mohammad
+ * @version 1.0
+ */
+public class OverdueReport {
+
+    /** The user who has overdue items. */
+    private final User user;
+
+    /** List of overdue borrowings. */
+    private final List&lt;Borrowing&gt; overdueItems;
+
+    /** Total fine calculated from all overdue items. */
+    private final int totalFine;
+
+    /**
+     * Creates an overdue report for a given user.
+     *
+     * @param user         the user who has overdue items
+     * @param overdueItems list of overdue borrowings
+     * @param totalFine    total fine in NIS
+     */
+<span class="nc" id="L38">    public OverdueReport(User user, List&lt;Borrowing&gt; overdueItems, int totalFine) {</span>
+<span class="nc" id="L39">        this.user = user;</span>
+<span class="nc" id="L40">        this.overdueItems = overdueItems;</span>
+<span class="nc" id="L41">        this.totalFine = totalFine;</span>
+<span class="nc" id="L42">    }</span>
+
+    /**
+     * Returns the user associated with this report.
+     *
+     * @return the user
+     */
+    public User getUser() {
+<span class="nc" id="L50">        return user;</span>
+    }
+
+    /**
+     * Returns a list of all overdue borrowings.
+     *
+     * @return list of overdue items
+     */
+    public List&lt;Borrowing&gt; getOverdueItems() {
+<span class="nc" id="L59">        return overdueItems;</span>
+    }
+
+    /**
+     * Returns the total fine in NIS.
+     *
+     * @return total fine
+     */
+    public int getTotalFine() {
+<span class="nc" id="L68">        return totalFine;</span>
+    }
+
+    /**
+     * Returns a formatted text representation of the report.
+     *
+     * @return printable overdue report summary
+     */
+    @Override
+    public String toString() {
+<span class="nc" id="L78">        StringBuilder sb = new StringBuilder();</span>
+<span class="nc" id="L79">        sb.append(&quot;Overdue report for user: &quot;).append(user.getUsername()).append(&quot;\n&quot;);</span>
+<span class="nc" id="L80">        sb.append(&quot;Total fine: &quot;).append(totalFine).append(&quot; NIS\n&quot;);</span>
+<span class="nc" id="L81">        sb.append(&quot;Items:\n&quot;);</span>
+
+<span class="nc bnc" id="L83" title="All 2 branches missed.">        for (Borrowing b : overdueItems) {</span>
+<span class="nc" id="L84">            sb.append(&quot; - &quot;)</span>
+<span class="nc" id="L85">                    .append(b.getItem().getTitle())</span>
+<span class="nc" id="L86">                    .append(&quot; (&quot;)</span>
+<span class="nc" id="L87">                    .append(b.getItem().getClass().getSimpleName())</span>
+<span class="nc" id="L88">                    .append(&quot;), overdue days = &quot;)</span>
+<span class="nc" id="L89">                    .append(b.overdueDays())</span>
+<span class="nc" id="L90">                    .append(&quot;\n&quot;);</span>
+<span class="nc" id="L91">        }</span>
+
+<span class="nc" id="L93">        return sb.toString();</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

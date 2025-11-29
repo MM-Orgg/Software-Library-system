@@ -1,14 +1,126 @@
 <?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>App.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Library Management System</a> &gt; <a href="index.source.html" class="el_package">edu.univ.lms</a> &gt; <span class="el_source">App.java</span></div><h1>App.java</h1><pre class="source lang-java linenums">package edu.univ.lms;
 
+import edu.univ.lms.domain.Book;
+import edu.univ.lms.domain.CD;
+import edu.univ.lms.domain.User;
+
+import edu.univ.lms.repository.BookRepository;
+import edu.univ.lms.repository.BorrowingRepository;
+import edu.univ.lms.repository.UserRepository;
+
+import edu.univ.lms.service.AuthService;
+import edu.univ.lms.service.BorrowingService;
+import edu.univ.lms.service.LibraryService;
+import edu.univ.lms.service.FineService;
+import edu.univ.lms.service.EmailService;
+import edu.univ.lms.service.ReminderService;
+
+import edu.univ.lms.service.impl.InMemoryAuthService;
+import edu.univ.lms.service.impl.InMemoryBorrowingService;
+import edu.univ.lms.service.impl.InMemoryLibraryService;
+import edu.univ.lms.service.impl.InMemoryFineService;
+import edu.univ.lms.service.impl.MockEmailService;
+import edu.univ.lms.service.impl.InMemoryReminderService;
+
+import edu.univ.lms.observer.EmailNotifier;
+import edu.univ.lms.observer.Observer;
+
+import edu.univ.lms.service.UserManagementService;
+import edu.univ.lms.service.impl.InMemoryUserManagementService;
+import edu.univ.lms.domain.OverdueReport;
 /**
- * Hello world!
+ * Entry point of the Library Management System application.
+ * Demonstrates core features such as login, borrowing, fine payment,
+ * overdue reminders, and media extensions.
  *
+ * @author Mohammad
+ * @version 1.0
  */
-<span class="nc" id="L7">public class App </span>
-{
-    public static void main( String[] args )
-    {
-<span class="nc" id="L11">        System.out.println( &quot;Hello World!&quot; );</span>
-<span class="nc" id="L12">    }</span>
+/**
+ * Main application class for the Library System.
+ * Runs the demo workflow.
+ */
+
+<span class="nc" id="L44">public class App {</span>
+    /**
+     * Main method that runs the demo workflow for all sprints.
+     *
+     * @param args command-line arguments
+     * @throws Exception for reflection operations during overdue testing
+     */
+
+    public static void main(String[] args) throws Exception {
+
+        // --- Create Repositories ---
+<span class="nc" id="L55">        UserRepository userRepo = new UserRepository();</span>
+<span class="nc" id="L56">        BookRepository bookRepo = new BookRepository();</span>
+<span class="nc" id="L57">        BorrowingRepository borrowingRepo = new BorrowingRepository();</span>
+
+        // --- Create Services ---
+<span class="nc" id="L60">        AuthService authService = new InMemoryAuthService(userRepo);</span>
+<span class="nc" id="L61">        LibraryService libraryService = new InMemoryLibraryService(bookRepo);</span>
+<span class="nc" id="L62">        BorrowingService borrowingService = new InMemoryBorrowingService(borrowingRepo);</span>
+<span class="nc" id="L63">        FineService fineService = new InMemoryFineService();</span>
+
+        // --- Sample User ---
+<span class="nc" id="L66">        User admin = new User(&quot;admin&quot;, &quot;1234&quot;, &quot;ADMIN&quot;);</span>
+<span class="nc" id="L67">        userRepo.add(admin);</span>
+
+        // --- Sample Books ---
+<span class="nc" id="L70">        Book b1 = new Book(&quot;111&quot;, &quot;Clean Code&quot;, &quot;Robert Martin&quot;);</span>
+<span class="nc" id="L71">        Book b2 = new Book(&quot;222&quot;, &quot;Effective Java&quot;, &quot;Joshua Bloch&quot;);</span>
+
+<span class="nc" id="L73">        libraryService.addBook(b1);</span>
+<span class="nc" id="L74">        libraryService.addBook(b2);</span>
+
+        // --- Login ---
+<span class="nc" id="L77">        System.out.println(&quot;\nLogging in...&quot;);</span>
+<span class="nc" id="L78">        authService.login(&quot;admin&quot;, &quot;1234&quot;);</span>
+
+        // --- Search Demo ---
+<span class="nc" id="L81">        System.out.println(&quot;\nSearching for title 'Clean Code'&quot;);</span>
+<span class="nc" id="L82">        System.out.println(libraryService.searchByTitle(&quot;Clean Code&quot;));</span>
+
+        // --- Borrow Book ---
+<span class="nc" id="L85">        System.out.println(&quot;\nTrying to borrow 'Clean Code'&quot;);</span>
+<span class="nc" id="L86">        boolean ok = borrowingService.borrowBook(admin, b1);</span>
+<span class="nc" id="L87">        System.out.println(&quot;Borrow result = &quot; + ok);</span>
+
+        // --- Fine Demo ---
+<span class="nc" id="L90">        admin.getFine().add(50);</span>
+<span class="nc" id="L91">        System.out.println(&quot;Initial fine = &quot; + admin.getFine().getBalance());</span>
+<span class="nc" id="L92">        fineService.payFine(admin, 20);</span>
+<span class="nc" id="L93">        fineService.payFine(admin, 50);</span>
+
+        // --- Force Overdue (Book) ---
+<span class="nc" id="L96">        System.out.println(&quot;\n--- Forcing overdue for testing reminders ---&quot;);</span>
+<span class="nc" id="L97">        admin.getBorrowings().get(0).forceOverdue();</span>
+
+        // --- Reminder Demo ---
+<span class="nc" id="L100">        EmailService emailService = new MockEmailService();</span>
+<span class="nc" id="L101">        Observer emailNotifier = new EmailNotifier(emailService);</span>
+<span class="nc" id="L102">        ReminderService reminderService =</span>
+                new InMemoryReminderService(userRepo, emailNotifier);
+
+<span class="nc" id="L105">        System.out.println(&quot;\n--- Sending reminders ---&quot;);</span>
+<span class="nc" id="L106">        reminderService.sendOverdueReminders();</span>
+// --- Sprint 5.3: Mixed media overdue report ---
+<span class="nc" id="L108">        System.out.println(&quot;\n--- Overdue report (books + CDs) ---&quot;);</span>
+<span class="nc" id="L109">        OverdueReport report = borrowingService.generateOverdueReport(admin);</span>
+<span class="nc" id="L110">        System.out.println(report);</span>
+
+        // --- Sprint 5: Borrow CD ---
+<span class="nc" id="L113">        System.out.println(&quot;\n--- Borrowing CD (Sprint 5) ---&quot;);</span>
+<span class="nc" id="L114">        CD cd1 = new CD(&quot;CD-1&quot;, &quot;Top Hits&quot;, &quot;Some Artist&quot;);</span>
+<span class="nc" id="L115">        boolean cdOk = borrowingService.borrowBook(admin, cd1);</span>
+<span class="nc" id="L116">        System.out.println(&quot;Borrow CD result = &quot; + cdOk);</span>
+
+        // --- Sprint 4: Unregister User ---
+<span class="nc" id="L119">        UserManagementService userManagement =</span>
+                new InMemoryUserManagementService(authService, userRepo);
+
+<span class="nc" id="L122">        System.out.println(&quot;\n--- Trying to remove admin ---&quot;);</span>
+<span class="nc" id="L123">        userManagement.unregisterUser(admin, admin);</span>
+<span class="nc" id="L124">    }</span>
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

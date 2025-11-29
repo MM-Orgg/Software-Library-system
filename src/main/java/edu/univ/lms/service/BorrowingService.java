@@ -1,47 +1,38 @@
 package edu.univ.lms.service;
 
-import edu.univ.lms.domain.Book;
-import edu.univ.lms.domain.Borrowing;
+import edu.univ.lms.domain.MediaItem;
+import edu.univ.lms.domain.OverdueReport;
 import edu.univ.lms.domain.User;
-import edu.univ.lms.repository.BorrowingRepository; //i didnt create the repository yet 
 
-public class BorrowingService {
+/**
+ * Service interface responsible for handling borrowing operations.
+ * Supports different media types and applies borrowing rules such as
+ * overdue checks and fine calculation (via the Strategy pattern).
+ */
+public interface BorrowingService {
 
-    private final BorrowingRepository repo;
+    /**
+     * Attempts to borrow a media item for the given user.
+     *
+     * @param user the user borrowing the item
+     * @param item the media item to borrow
+     * @return true if the operation succeeds, false otherwise
+     */
+    boolean borrowBook(User user, MediaItem item);
 
-    public BorrowingService(BorrowingRepository repo){
-        this.repo= repo;
-    }
+    /**
+     * Checks the user's borrowings and applies overdue fines if needed.
+     *
+     * @param user the user to check
+     */
+    void checkOverdue(User user);
 
-    public boolean borrowBook(User user, Book book){
-        if (!book.isAvailable()) {
-            System.out.println("Book is not available.");
-            return false;
-        }
-
-        if (user.getFine().getBalance() > 0) {
-            System.out.println("You cannot borrow while you have unpaid fines.");
-            return false;
-        }
-        for (Borrowing br:user.getBorrowings()){
-            if (br.isOverdue()) {
-                System.out.println("You cannot borrow while you have overdue books.");
-                return false;
-            }
-        }
-        Borrowing b = new Borrowing(user, book);
-        user.getBorrowings().add(b);
-        repo.add(b);
-        book.setAvailable(false);
-        return true;
-    }
-    public void checkOverdue(User user) {
-        for (Borrowing b : user.getBorrowings()) {
-            if (b.isOverdue()){
-                int days = b.overdueDays();
-                int fine = days*10; 
-                user.getFine().add(fine);
-            }
-        }
-    }
+    /**
+     * Generates a detailed overdue report listing all overdue items
+     * and the total accumulated fine.
+     *
+     * @param user the user to generate the report for
+     * @return an OverdueReport instance
+     */
+    OverdueReport generateOverdueReport(User user);
 }

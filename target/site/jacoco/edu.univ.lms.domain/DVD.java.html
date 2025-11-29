@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>DVD.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Library Management System</a> &gt; <a href="index.source.html" class="el_package">edu.univ.lms.domain</a> &gt; <span class="el_source">DVD.java</span></div><h1>DVD.java</h1><pre class="source lang-java linenums">package edu.univ.lms.domain;
+
+/**
+ * Represents a DVD media item in the library system.
+ * &lt;p&gt;
+ * DVDs can have their own borrowing and fine rules using {@link edu.univ.lms.service.fine.FineStrategy}.
+ * The system supports polymorphic media handling, so DVDs behave the same as Books and CDs
+ * when borrowed, but may apply different overdue rules in advanced extensions.
+ * &lt;/p&gt;
+ *
+ * Fields include:
+ * &lt;ul&gt;
+ *     &lt;li&gt;Title of the DVD&lt;/li&gt;
+ *     &lt;li&gt;Director / creator&lt;/li&gt;
+ * &lt;/ul&gt;
+ *
+ * @author Mohammad
+ * @version 1.0
+ */
+public class DVD extends MediaItem {
+
+    /** The title of the DVD. */
+    private final String title;
+
+    /** The director or creator of the DVD. */
+    private final String director;
+
+    /**
+     * Constructs a new DVD media item.
+     *
+     * @param id        unique identifier for the DVD
+     * @param title     title of the movie / video
+     * @param director  director or main creator
+     */
+    public DVD(String id, String title, String director) {
+<span class="nc" id="L36">        super(id);</span>
+<span class="nc" id="L37">        this.title = title;</span>
+<span class="nc" id="L38">        this.director = director;</span>
+<span class="nc" id="L39">    }</span>
+
+    /** @return the DVD title */
+    @Override
+    public String getTitle() {
+<span class="nc" id="L44">        return title;</span>
+    }
+
+    /** @return the DVD director */
+    @Override
+    public String getCreator() {
+<span class="nc" id="L50">        return director;</span>
+    }
+
+    @Override
+    public String toString() {
+<span class="nc" id="L55">        return &quot;DVD{id='&quot; + getId() + &quot;', title='&quot; + title +</span>
+                &quot;', director='&quot; + director +
+<span class="nc" id="L57">                &quot;', available=&quot; + isAvailable() + &quot;}&quot;;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Fine.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Library Management System</a> &gt; <a href="index.source.html" class="el_package">edu.univ.lms.domain</a> &gt; <span class="el_source">Fine.java</span></div><h1>Fine.java</h1><pre class="source lang-java linenums">package edu.univ.lms.domain;
+
+/**
+ * Represents the fine balance associated with a user in the library system.
+ * &lt;p&gt;
+ * A fine increases when an item becomes overdue and decreases when the user pays.
+ * The balance can never go below zero.
+ * &lt;/p&gt;
+ *
+ * &lt;strong&gt;Operations:&lt;/strong&gt;
+ * &lt;ul&gt;
+ *     &lt;li&gt;{@link #add(int)} — increase fine by a given amount&lt;/li&gt;
+ *     &lt;li&gt;{@link #pay(int)} — pay part or all of the fine&lt;/li&gt;
+ *     &lt;li&gt;{@link #getBalance()} — retrieve current fine balance&lt;/li&gt;
+ * &lt;/ul&gt;
+ *
+ * @author Mohammad
+ * @version 1.0
+ */
+<span class="fc" id="L20">public class Fine {</span>
+
+    /** Current total fine balance (in NIS). */
+<span class="fc" id="L23">    private int balance = 0;</span>
+
+    /**
+     * Returns the current fine balance.
+     *
+     * @return the total fine amount owed
+     */
+    public int getBalance() {
+<span class="fc" id="L31">        return balance;</span>
+    }
+
+    /**
+     * Increases the fine balance by the specified amount.
+     *
+     * @param amount the fine to add (must be positive)
+     */
+    public void add(int amount) {
+<span class="nc" id="L40">        balance += amount;</span>
+<span class="nc" id="L41">    }</span>
+
+    /**
+     * Reduces the fine balance by the specified amount.
+     * The final balance cannot go below zero.
+     *
+     * @param amount the amount being paid
+     */
+    public void pay(int amount) {
+<span class="nc" id="L50">        balance = Math.max(0, balance - amount);</span>
+<span class="nc" id="L51">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

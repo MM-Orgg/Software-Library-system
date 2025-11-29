@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>MediaItem.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Library Management System</a> &gt; <a href="index.source.html" class="el_package">edu.univ.lms.domain</a> &gt; <span class="el_source">MediaItem.java</span></div><h1>MediaItem.java</h1><pre class="source lang-java linenums">package edu.univ.lms.domain;
+
+/**
+ * Abstract base class for all media items in the library system.
+ * &lt;p&gt;
+ * A {@code MediaItem} represents any borrowable item such as:
+ * &lt;ul&gt;
+ *     &lt;li&gt;{@link Book}&lt;/li&gt;
+ *     &lt;li&gt;{@link CD}&lt;/li&gt;
+ *     &lt;li&gt;{@link DVD}&lt;/li&gt;
+ * &lt;/ul&gt;
+ * Each item has a unique ID, availability state, and must provide a title
+ * and creator (author, artist, or director depending on type).
+ * &lt;/p&gt;
+ *
+ * @author Mohammad
+ * @version 1.0
+ */
+public abstract class MediaItem {
+
+    /** Unique identifier (ISBN for books, ID for CDs/DVDs). */
+    private final String id;
+
+    /** Indicates whether the item is available for borrowing. */
+<span class="fc" id="L25">    private boolean available = true;</span>
+
+    /**
+     * Creates a new media item with the given unique ID.
+     *
+     * @param id the unique identifier of the media item
+     */
+<span class="fc" id="L32">    public MediaItem(String id) {</span>
+<span class="fc" id="L33">        this.id = id;</span>
+<span class="fc" id="L34">    }</span>
+
+    /**
+     * Returns the unique identifier of the item.
+     *
+     * @return the ID of the item
+     */
+    public String getId() {
+<span class="nc" id="L42">        return id;</span>
+    }
+
+    /**
+     * Returns whether the item is currently available for borrowing.
+     *
+     * @return {@code true} if available, otherwise {@code false}
+     */
+    public boolean isAvailable() {
+<span class="fc" id="L51">        return available;</span>
+    }
+
+    /**
+     * Updates the availability status of the item.
+     *
+     * @param available the new availability state
+     */
+    public void setAvailable(boolean available) {
+<span class="fc" id="L60">        this.available = available;</span>
+<span class="fc" id="L61">    }</span>
+
+    /**
+     * Returns the title of the media item.
+     *
+     * @return item title
+     */
+    public abstract String getTitle();
+
+    /**
+     * Returns the creator of the media item (author, artist, or director).
+     *
+     * @return item creator
+     */
+    public abstract String getCreator();
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

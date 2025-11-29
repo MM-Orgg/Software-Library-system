@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>BookRepository.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Library Management System</a> &gt; <a href="index.source.html" class="el_package">edu.univ.lms.repository</a> &gt; <span class="el_source">BookRepository.java</span></div><h1>BookRepository.java</h1><pre class="source lang-java linenums">package edu.univ.lms.repository;
+
+import edu.univ.lms.domain.Book;
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * A simple in-memory repository for storing and searching books.
+ * Provides lookup methods by ISBN, title, and author.
+ */
+<span class="fc" id="L11">public class BookRepository {</span>
+
+<span class="fc" id="L13">    private final List&lt;Book&gt; books = new ArrayList&lt;&gt;();</span>
+
+    /**
+     * Adds a new book to the repository.
+     *
+     * @param book the book to add
+     */
+    public void add(Book book) {
+<span class="fc" id="L21">        books.add(book);</span>
+<span class="fc" id="L22">    }</span>
+
+    /**
+     * @return all stored books
+     */
+    public List&lt;Book&gt; findAll() {
+<span class="nc" id="L28">        return books;</span>
+    }
+
+    /**
+     * Finds a book using its ISBN.
+     *
+     * @param isbn the ISBN to search for
+     * @return the matching book, or null if not found
+     */
+    public Book findByIsbn(String isbn) {
+<span class="nc bnc" id="L38" title="All 2 branches missed.">        for (Book b : books) {</span>
+<span class="nc bnc" id="L39" title="All 2 branches missed.">            if (b.getIsbn().equalsIgnoreCase(isbn)) {</span>
+<span class="nc" id="L40">                return b;</span>
+            }
+<span class="nc" id="L42">        }</span>
+<span class="nc" id="L43">        return null;</span>
+    }
+
+    /**
+     * Searches for books whose title contains the given text.
+     *
+     * @param title text to match in the title
+     * @return list of matching books
+     */
+    public List&lt;Book&gt; findByTitle(String title) {
+<span class="fc" id="L53">        List&lt;Book&gt; result = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L54" title="All 2 branches covered.">        for (Book b : books) {</span>
+<span class="pc bpc" id="L55" title="1 of 2 branches missed.">            if (b.getTitle().toLowerCase().contains(title.toLowerCase())) {</span>
+<span class="fc" id="L56">                result.add(b);</span>
+            }
+<span class="fc" id="L58">        }</span>
+<span class="fc" id="L59">        return result;</span>
+    }
+
+    /**
+     * Finds books written by the given author.
+     *
+     * @param author the author's name
+     * @return list of books by that author
+     */
+    public List&lt;Book&gt; findByAuthor(String author) {
+<span class="nc" id="L69">        List&lt;Book&gt; result = new ArrayList&lt;&gt;();</span>
+<span class="nc bnc" id="L70" title="All 2 branches missed.">        for (Book b : books) {</span>
+<span class="nc bnc" id="L71" title="All 2 branches missed.">            if (b.getCreator().equalsIgnoreCase(author)) {</span>
+<span class="nc" id="L72">                result.add(b);</span>
+            }
+<span class="nc" id="L74">        }</span>
+<span class="nc" id="L75">        return result;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

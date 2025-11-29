@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>InMemoryUserManagementService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Library Management System</a> &gt; <a href="index.source.html" class="el_package">edu.univ.lms.service.impl</a> &gt; <span class="el_source">InMemoryUserManagementService.java</span></div><h1>InMemoryUserManagementService.java</h1><pre class="source lang-java linenums">package edu.univ.lms.service.impl;
+
+import edu.univ.lms.domain.User;
+import edu.univ.lms.repository.UserRepository;
+import edu.univ.lms.service.AuthService;
+import edu.univ.lms.service.UserManagementService;
+
+/**
+ * Handles user removal operations with admin validation.
+ */
+public class InMemoryUserManagementService implements UserManagementService {
+
+    private final AuthService authService;
+    private final UserRepository userRepo;
+
+<span class="nc" id="L16">    public InMemoryUserManagementService(AuthService authService, UserRepository userRepo) {</span>
+<span class="nc" id="L17">        this.authService = authService;</span>
+<span class="nc" id="L18">        this.userRepo = userRepo;</span>
+<span class="nc" id="L19">    }</span>
+
+    @Override
+    public boolean unregisterUser(User admin, User target) {
+
+        // Admin must be logged in
+<span class="nc bnc" id="L25" title="All 2 branches missed.">        if (!authService.isLoggedIn(admin.getUsername())) {</span>
+<span class="nc" id="L26">            System.out.println(&quot;Admin must be logged in.&quot;);</span>
+<span class="nc" id="L27">            return false;</span>
+        }
+
+        // Admin must have ADMIN role
+<span class="nc bnc" id="L31" title="All 2 branches missed.">        if (!admin.isAdmin()) {</span>
+<span class="nc" id="L32">            System.out.println(&quot;Only admins can remove users.&quot;);</span>
+<span class="nc" id="L33">            return false;</span>
+        }
+
+        // Must have no unpaid fines
+<span class="nc bnc" id="L37" title="All 2 branches missed.">        if (target.getFine().getBalance() &gt; 0) {</span>
+<span class="nc" id="L38">            System.out.println(&quot;User cannot be removed due to unpaid fines.&quot;);</span>
+<span class="nc" id="L39">            return false;</span>
+        }
+
+        // Must have no active borrowings
+<span class="nc bnc" id="L43" title="All 2 branches missed.">        if (!target.getBorrowings().isEmpty()) {</span>
+<span class="nc" id="L44">            System.out.println(&quot;User cannot be removed because they have active borrowings.&quot;);</span>
+<span class="nc" id="L45">            return false;</span>
+        }
+
+<span class="nc" id="L48">        userRepo.remove(target);</span>
+<span class="nc" id="L49">        System.out.println(&quot;User removed successfully.&quot;);</span>
+<span class="nc" id="L50">        return true;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

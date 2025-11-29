@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>MockEmailService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Library Management System</a> &gt; <a href="index.source.html" class="el_package">edu.univ.lms.service.impl</a> &gt; <span class="el_source">MockEmailService.java</span></div><h1>MockEmailService.java</h1><pre class="source lang-java linenums">package edu.univ.lms.service.impl;
+
+import edu.univ.lms.service.EmailService;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Simple mock email service used for testing.
+ * Stores sent messages in memory instead of sending real emails.
+ */
+<span class="nc" id="L12">public class MockEmailService implements EmailService {</span>
+
+<span class="nc" id="L14">    private final List&lt;String&gt; sentMessages = new ArrayList&lt;&gt;();</span>
+
+    @Override
+    public void sendEmail(String to, String subject, String body) {
+<span class="nc" id="L18">        String msg = &quot;TO=&quot; + to + &quot;, SUBJECT=&quot; + subject + &quot;, BODY=&quot; + body;</span>
+<span class="nc" id="L19">        sentMessages.add(msg);</span>
+<span class="nc" id="L20">        System.out.println(&quot;[MOCK EMAIL] &quot; + msg);</span>
+<span class="nc" id="L21">    }</span>
+
+    public List&lt;String&gt; getSentMessages() {
+<span class="nc" id="L24">        return sentMessages;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

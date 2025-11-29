@@ -1,3 +1,6 @@
 edu\univ\lms\AuthServiceTest.class
 edu\univ\lms\AppTest.class
+edu\univ\lms\borrow\BorrowingRestrictionTest.class
 edu\univ\lms\LibraryServiceTest.class
+edu\univ\lms\reminder\ReminderServiceTest.class
+edu\univ\lms\fine\FineStrategyTest.class

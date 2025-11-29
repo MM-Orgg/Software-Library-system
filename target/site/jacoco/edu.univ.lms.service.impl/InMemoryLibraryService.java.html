@@ -1,25 +1,59 @@
 <?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>InMemoryLibraryService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Library Management System</a> &gt; <a href="index.source.html" class="el_package">edu.univ.lms.service.impl</a> &gt; <span class="el_source">InMemoryLibraryService.java</span></div><h1>InMemoryLibraryService.java</h1><pre class="source lang-java linenums">package edu.univ.lms.service.impl;
 
 import edu.univ.lms.domain.Book;
+import edu.univ.lms.repository.BookRepository;
 import edu.univ.lms.service.LibraryService;
-import java.util.*;
-import java.util.stream.Collectors;
 
-<span class="fc" id="L8">public class InMemoryLibraryService implements LibraryService {</span>
-<span class="fc" id="L9">  private final Map&lt;String,Book&gt; byIsbn = new HashMap&lt;&gt;();</span>
+import java.util.List;
 
-  @Override public void addBook(Book b) {
-<span class="pc bpc" id="L12" title="1 of 2 branches missed.">    if (byIsbn.containsKey(b.getIsbn())) throw new IllegalArgumentException(&quot;ISBN exists&quot;);</span>
-<span class="fc" id="L13">    byIsbn.put(b.getIsbn(), b);</span>
-<span class="fc" id="L14">  }</span>
+/**
+ * Simple in-memory implementation of library operations.
+ * Provides basic book registration and search features.
+ */
+public class InMemoryLibraryService implements LibraryService {
 
-  @Override public List&lt;Book&gt; search(String q) {
-<span class="fc" id="L17">    String s = q.toLowerCase(Locale.ROOT);</span>
-<span class="fc" id="L18">    return byIsbn.values().stream().filter(b -&gt;</span>
-<span class="fc bfc" id="L19" title="All 2 branches covered.">      b.getIsbn().toLowerCase().contains(s) ||</span>
-<span class="pc bpc" id="L20" title="1 of 2 branches missed.">      b.getTitle().toLowerCase().contains(s) ||</span>
-<span class="pc bnc" id="L21" title="All 2 branches missed.">      b.getAuthor().toLowerCase().contains(s)</span>
-<span class="fc" id="L22">    ).collect(Collectors.toList());</span>
+  private final BookRepository bookRepo;
+
+  /**
+   * Creates an in-memory library service.
+   *
+   * @param bookRepo the repository used to store books
+   */
+<span class="fc" id="L22">  public InMemoryLibraryService(BookRepository bookRepo) {</span>
+<span class="fc" id="L23">    this.bookRepo = bookRepo;</span>
+<span class="fc" id="L24">  }</span>
+
+  /**
+   * Adds a new book to the library.
+   */
+  @Override
+  public void addBook(Book book) {
+<span class="fc" id="L31">    bookRepo.add(book);</span>
+<span class="fc" id="L32">    System.out.println(&quot;Book added successfully.&quot;);</span>
+<span class="fc" id="L33">  }</span>
+
+  /**
+   * Searches books by title (contains match).
+   */
+  @Override
+  public List&lt;Book&gt; searchByTitle(String title) {
+<span class="fc" id="L40">    return bookRepo.findByTitle(title);</span>
+  }
+
+  /**
+   * Searches books by author.
+   */
+  @Override
+  public List&lt;Book&gt; searchByAuthor(String author) {
+<span class="nc" id="L48">    return bookRepo.findByAuthor(author);</span>
+  }
+
+  /**
+   * Searches a book by its ISBN.
+   */
+  @Override
+  public Book searchByIsbn(String isbn) {
+<span class="nc" id="L56">    return bookRepo.findByIsbn(isbn);</span>
   }
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>
