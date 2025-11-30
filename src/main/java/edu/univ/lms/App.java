@@ -1,125 +1,164 @@
 package edu.univ.lms;
 
-import edu.univ.lms.domain.Book;
-import edu.univ.lms.domain.CD;
-import edu.univ.lms.domain.User;
+import edu.univ.lms.domain.*;
+import edu.univ.lms.repository.*;
+import edu.univ.lms.service.*;
+import edu.univ.lms.service.impl.*;
+import edu.univ.lms.observer.*;
 
-import edu.univ.lms.repository.BookRepository;
-import edu.univ.lms.repository.BorrowingRepository;
-import edu.univ.lms.repository.UserRepository;
-
-import edu.univ.lms.service.AuthService;
-import edu.univ.lms.service.BorrowingService;
-import edu.univ.lms.service.LibraryService;
-import edu.univ.lms.service.FineService;
-import edu.univ.lms.service.EmailService;
-import edu.univ.lms.service.ReminderService;
-
-import edu.univ.lms.service.impl.InMemoryAuthService;
-import edu.univ.lms.service.impl.InMemoryBorrowingService;
-import edu.univ.lms.service.impl.InMemoryLibraryService;
-import edu.univ.lms.service.impl.InMemoryFineService;
-import edu.univ.lms.service.impl.MockEmailService;
-import edu.univ.lms.service.impl.InMemoryReminderService;
-
-import edu.univ.lms.observer.EmailNotifier;
-import edu.univ.lms.observer.Observer;
-
-import edu.univ.lms.service.UserManagementService;
-import edu.univ.lms.service.impl.InMemoryUserManagementService;
-import edu.univ.lms.domain.OverdueReport;
-/**
- * Entry point of the Library Management System application.
- * Demonstrates core features such as login, borrowing, fine payment,
- * overdue reminders, and media extensions.
- *
- * @author Mohammad
- * @version 1.0
- */
-/**
- * Main application class for the Library System.
- * Runs the demo workflow.
- */
+import java.util.Scanner;
 
 public class App {
-    /**
-     * Main method that runs the demo workflow for all sprints.
-     *
-     * @param args command-line arguments
-     * @throws Exception for reflection operations during overdue testing
-     */
 
-    public static void main(String[] args) throws Exception {
+    public static void main(String[] args) {
 
-        // --- Create Repositories ---
+        // --- Setup repositories ---
         UserRepository userRepo = new UserRepository();
-        BookRepository bookRepo = new BookRepository();
+        MediaRepository mediaRepo = new MediaRepository();  // ← بدل BookRepository
         BorrowingRepository borrowingRepo = new BorrowingRepository();
 
-        // --- Create Services ---
+        // --- Setup services ---
         AuthService authService = new InMemoryAuthService(userRepo);
-        LibraryService libraryService = new InMemoryLibraryService(bookRepo);
+        LibraryService libraryService = new InMemoryLibraryService();
         BorrowingService borrowingService = new InMemoryBorrowingService(borrowingRepo);
         FineService fineService = new InMemoryFineService();
-
-        // --- Sample User ---
-        User admin = new User("admin", "1234", "ADMIN");
-        userRepo.add(admin);
-
-        // --- Sample Books ---
-        Book b1 = new Book("111", "Clean Code", "Robert Martin");
-        Book b2 = new Book("222", "Effective Java", "Joshua Bloch");
-
-        libraryService.addBook(b1);
-        libraryService.addBook(b2);
-
-        // --- Login ---
-        System.out.println("\nLogging in...");
-        authService.login("admin", "1234");
-
-        // --- Search Demo ---
-        System.out.println("\nSearching for title 'Clean Code'");
-        System.out.println(libraryService.searchByTitle("Clean Code"));
-
-        // --- Borrow Book ---
-        System.out.println("\nTrying to borrow 'Clean Code'");
-        boolean ok = borrowingService.borrowBook(admin, b1);
-        System.out.println("Borrow result = " + ok);
-
-        // --- Fine Demo ---
-        admin.getFine().add(50);
-        System.out.println("Initial fine = " + admin.getFine().getBalance());
-        fineService.payFine(admin, 20);
-        fineService.payFine(admin, 50);
-
-        // --- Force Overdue (Book) ---
-        System.out.println("\n--- Forcing overdue for testing reminders ---");
-        admin.getBorrowings().get(0).forceOverdue();
-
-        // --- Reminder Demo ---
-        EmailService emailService = new MockEmailService();
-        Observer emailNotifier = new EmailNotifier(emailService);
         ReminderService reminderService =
-                new InMemoryReminderService(userRepo, emailNotifier);
+                new InMemoryReminderService(userRepo, new EmailNotifier(new MockEmailService()));
 
-        System.out.println("\n--- Sending reminders ---");
-        reminderService.sendOverdueReminders();
-// --- Sprint 5.3: Mixed media overdue report ---
-        System.out.println("\n--- Overdue report (books + CDs) ---");
-        OverdueReport report = borrowingService.generateOverdueReport(admin);
-        System.out.println(report);
+        // --- Sample admin user ---
+        userRepo.add(new User("admin", "1234", "ADMIN"));
 
-        // --- Sprint 5: Borrow CD ---
-        System.out.println("\n--- Borrowing CD (Sprint 5) ---");
-        CD cd1 = new CD("CD-1", "Top Hits", "Some Artist");
-        boolean cdOk = borrowingService.borrowBook(admin, cd1);
-        System.out.println("Borrow CD result = " + cdOk);
+        // --- Seed sample Books ---
+        libraryService.addItem(new Book("111", "Clean Code", "Robert Martin"));
+        libraryService.addItem(new Book("222", "Effective Java", "Joshua Bloch"));
+        libraryService.addItem(new Book("333", "Design Patterns", "GoF"));
 
-        // --- Sprint 4: Unregister User ---
-        UserManagementService userManagement =
-                new InMemoryUserManagementService(authService, userRepo);
+        // --- Seed sample CDs ---
+        libraryService.addItem(new CD("CD1", "Top Hits", "Some Artist"));
+        libraryService.addItem(new CD("CD2", "Classic Mix", "Various"));
 
-        System.out.println("\n--- Trying to remove admin ---");
-        userManagement.unregisterUser(admin, admin);
+        // --- Sample normal users ---
+        userRepo.add(new User("mohammad", "12345", "USER"));
+        userRepo.add(new User("ali", "1111", "USER"));
+
+        Scanner sc = new Scanner(System.in);
+        User current = null;
+
+        while (true) {
+
+            // ====================== LOGIN ===========================
+            if (current == null) {
+
+                System.out.println("\n===== Library System =====");
+                System.out.println("1) Login");
+                System.out.println("0) Exit");
+                System.out.print("Choose: ");
+
+                int choice = sc.nextInt();
+                sc.nextLine();
+
+                if (choice == 1) {
+                    System.out.print("Username: ");
+                    String u = sc.nextLine();
+
+                    System.out.print("Password: ");
+                    String p = sc.nextLine();
+
+                    current = authService.login(u, p);
+                    if (current != null)
+                        System.out.println("Logged in successfully.");
+                } else {
+                    System.out.println("Goodbye!");
+                    break;
+                }
+
+            } else {
+
+                // ====================== MAIN MENU ===========================
+                System.out.println("\n===== Main Menu =====");
+                System.out.println("1) Search Item");
+                System.out.println("2) Borrow Item");
+                System.out.println("3) Pay Fine");
+                System.out.println("4) View Overdue Report");
+                System.out.println("5) Send Reminder Emails");
+                System.out.println("6) Logout");
+                System.out.println("7) Mark ALL my items as OVERDUE (TEST)");
+                System.out.print("Choose: ");
+
+                int ch = sc.nextInt();
+                sc.nextLine();
+
+                switch (ch) {
+
+                    // ----- Search -----
+                    case 1:
+                        System.out.print("Enter title keyword: ");
+                        String title = sc.nextLine();
+                        System.out.println(libraryService.searchByTitle(title));
+                        break;
+
+                    // ----- Borrow -----
+                    case 2:
+                        System.out.print("Enter Item ID (Book ISBN / CD ID / DVD ID): ");
+                        String id = sc.nextLine();
+
+                        MediaItem item = libraryService.searchById(id);
+
+                        if (item == null) {
+                            System.out.println("Item not found.");
+                        } else {
+                            boolean ok = borrowingService.borrowBook(current, item);
+                            System.out.println("Borrow result = " + ok);
+                        }
+                        break;
+
+                    // ----- Pay Fine -----
+                    case 3:
+                        System.out.println("Your fine = " + current.getFine().getBalance());
+                        System.out.print("Amount to pay: ");
+                        int amount = sc.nextInt();
+                        sc.nextLine();
+                        fineService.payFine(current, amount);
+                        break;
+
+                    // ----- Overdue Report -----
+                    case 4:
+                        borrowingService.checkOverdue(current);
+                        System.out.println(borrowingService.generateOverdueReport(current));
+                        System.out.println("Your current fine balance = " + current.getFine().getBalance() + " NIS");
+
+                        break;
+
+                    // ----- Send Reminders -----
+                    case 5:
+                        reminderService.sendOverdueReminders();
+                        break;
+
+                    // ----- Logout -----
+                    case 6:
+                        authService.logout(current.getUsername());
+                        current = null;
+                        System.out.println("Logged out.");
+                        break;
+
+                    // ----- Force Overdue -----
+                    case 7:
+                        if (current.getBorrowings().isEmpty()) {
+                            System.out.println("You have no borrowings.");
+                        } else {
+                            for (Borrowing b : current.getBorrowings()) {
+                                b.forceOverdue();
+                            }
+                            System.out.println("All your items marked OVERDUE for testing.");
+                        }
+                        break;
+
+                    default:
+                        System.out.println("Invalid option.");
+                }
+            }
+        }
+
+        sc.close();
     }
 }

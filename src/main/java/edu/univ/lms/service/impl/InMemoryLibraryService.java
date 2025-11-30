@@ -1,58 +1,52 @@
 package edu.univ.lms.service.impl;
 
-import edu.univ.lms.domain.Book;
-import edu.univ.lms.repository.BookRepository;
+import edu.univ.lms.domain.MediaItem;
 import edu.univ.lms.service.LibraryService;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Simple in-memory implementation of library operations.
- * Provides basic book registration and search features.
+ * In-memory implementation for storing and searching media items.
+ * Supports Books, CDs, DVDs, and any MediaItem type.
  */
 public class InMemoryLibraryService implements LibraryService {
 
-  private final BookRepository bookRepo;
+  private final List<MediaItem> items = new ArrayList<>();
 
   /**
-   * Creates an in-memory library service.
-   *
-   * @param bookRepo the repository used to store books
+   * Adds any media item (Book, CD, DVD...) to the library.
    */
-  public InMemoryLibraryService(BookRepository bookRepo) {
-    this.bookRepo = bookRepo;
+  @Override
+  public void addItem(MediaItem item) {
+    items.add(item);
+    System.out.println("Item added successfully.");
   }
 
   /**
-   * Adds a new book to the library.
+   * Search by title (partial match).
    */
   @Override
-  public void addBook(Book book) {
-    bookRepo.add(book);
-    System.out.println("Book added successfully.");
+  public List<MediaItem> searchByTitle(String title) {
+    List<MediaItem> result = new ArrayList<>();
+    for (MediaItem m : items) {
+      if (m.getTitle().toLowerCase().contains(title.toLowerCase())) {
+        result.add(m);
+      }
+    }
+    return result;
   }
 
   /**
-   * Searches books by title (contains match).
+   * Search by unique ID (ISBN, CD ID, DVD ID, etc.)
    */
   @Override
-  public List<Book> searchByTitle(String title) {
-    return bookRepo.findByTitle(title);
-  }
-
-  /**
-   * Searches books by author.
-   */
-  @Override
-  public List<Book> searchByAuthor(String author) {
-    return bookRepo.findByAuthor(author);
-  }
-
-  /**
-   * Searches a book by its ISBN.
-   */
-  @Override
-  public Book searchByIsbn(String isbn) {
-    return bookRepo.findByIsbn(isbn);
+  public MediaItem searchById(String id) {
+    for (MediaItem m : items) {
+      if (m.getId().equalsIgnoreCase(id)) {
+        return m;
+      }
+    }
+    return null;
   }
 }

@@ -1,42 +1,34 @@
 package edu.univ.lms.service;
 
-import edu.univ.lms.domain.Book;
+import edu.univ.lms.domain.MediaItem;
 import java.util.List;
 
 /**
- * Provides basic library operations such as adding books
- * and searching by different criteria.
+ * Provides library operations for all media types
+ * (Books, CDs, DVDs...) using polymorphism.
  */
 public interface LibraryService {
 
   /**
-   * Registers a new book in the library system.
+   * Adds any media item (Book, CD, DVD...) to the library.
    *
-   * @param book the book to add
+   * @param item media item to add
    */
-  void addBook(Book book);
+  void addItem(MediaItem item);
 
   /**
-   * Searches for books that contain the given title.
+   * Searches for media items whose title contains the given keyword.
    *
-   * @param title title query
-   * @return list of matching books
+   * @param title search keyword
+   * @return list of matching items
    */
-  List<Book> searchByTitle(String title);
+  List<MediaItem> searchByTitle(String title);
 
   /**
-   * Searches for books by a specific author.
+   * Searches for a media item by its unique ID (ISBN, CD ID, DVD ID…).
    *
-   * @param author author name
-   * @return list of books written by the author
+   * @param id unique identifier
+   * @return matching item or null if not found
    */
-  List<Book> searchByAuthor(String author);
-
-  /**
-   * Looks up a book by its ISBN.
-   *
-   * @param isbn unique identifier
-   * @return the matching book or null if not found
-   */
-  Book searchByIsbn(String isbn);
+  MediaItem searchById(String id);
 }
