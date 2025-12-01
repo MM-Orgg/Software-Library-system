@@ -33,28 +33,28 @@ public class DVD extends MediaItem {
      * @param director  director or main creator
      */
     public DVD(String id, String title, String director) {
-<span class="nc" id="L36">        super(id);</span>
-<span class="nc" id="L37">        this.title = title;</span>
-<span class="nc" id="L38">        this.director = director;</span>
-<span class="nc" id="L39">    }</span>
+<span class="fc" id="L36">        super(id);</span>
+<span class="fc" id="L37">        this.title = title;</span>
+<span class="fc" id="L38">        this.director = director;</span>
+<span class="fc" id="L39">    }</span>
 
     /** @return the DVD title */
     @Override
     public String getTitle() {
-<span class="nc" id="L44">        return title;</span>
+<span class="fc" id="L44">        return title;</span>
     }
 
     /** @return the DVD director */
     @Override
     public String getCreator() {
-<span class="nc" id="L50">        return director;</span>
+<span class="fc" id="L50">        return director;</span>
     }
 
     @Override
     public String toString() {
-<span class="nc" id="L55">        return &quot;DVD{id='&quot; + getId() + &quot;', title='&quot; + title +</span>
+<span class="fc" id="L55">        return &quot;DVD{id='&quot; + getId() + &quot;', title='&quot; + title +</span>
                 &quot;', director='&quot; + director +
-<span class="nc" id="L57">                &quot;', available=&quot; + isAvailable() + &quot;}&quot;;</span>
+<span class="fc" id="L57">                &quot;', available=&quot; + isAvailable() + &quot;}&quot;;</span>
     }
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

@@ -1,34 +1,32 @@
 package edu.univ.lms.borrow;
 
 import edu.univ.lms.domain.Book;
+import edu.univ.lms.domain.MediaItem;
 import edu.univ.lms.domain.User;
 import edu.univ.lms.repository.BorrowingRepository;
+import edu.univ.lms.service.BorrowingService;
 import edu.univ.lms.service.impl.InMemoryBorrowingService;
 import org.junit.jupiter.api.Test;
-import java.lang.reflect.Field;
-import java.time.LocalDate;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 public class BorrowingRestrictionTest {
 
     @Test
-    void testCannotBorrowWhenOverdue() throws Exception {
-        User u = new User("moh", "123", "USER");
-        Book b1 = new Book("111", "TestBook", "Author");
-        Book b2 = new Book("222", "Second", "A2");
+    void testBorrowBlockedIfOverdue() {
 
-        InMemoryBorrowingService service =
-                new InMemoryBorrowingService(new BorrowingRepository());
+        User user = new User("mohammad", "12345", "USER", "a@gmail.com");
+        MediaItem book = new Book("111", "Clean Code", "Robert Martin");
 
-        // borrow first book
-        assertTrue(service.borrowBook(u, b1));
+        BorrowingService borrowing = new InMemoryBorrowingService(new BorrowingRepository());
 
-        // force overdue 5 days
-        Field f = u.getBorrowings().get(0).getClass().getDeclaredField("dueDate");
-        f.setAccessible(true);
-        f.set(u.getBorrowings().get(0), LocalDate.now().minusDays(5));
+        borrowing.borrowBook(user, book);
 
-        // try borrowing second book → should fail
-        assertFalse(service.borrowBook(u, b2));
+        // نجبرها تصبح overdue
+        user.getBorrowings().get(0).forceOverdue();
+
+        boolean result = borrowing.borrowBook(user, new Book("222", "Java", "Someone"));
+
+        assertFalse(result);
     }
 }

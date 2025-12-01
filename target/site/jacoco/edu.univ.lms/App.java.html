@@ -1,126 +1,169 @@
 <?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>App.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Library Management System</a> &gt; <a href="index.source.html" class="el_package">edu.univ.lms</a> &gt; <span class="el_source">App.java</span></div><h1>App.java</h1><pre class="source lang-java linenums">package edu.univ.lms;
 
-import edu.univ.lms.domain.Book;
-import edu.univ.lms.domain.CD;
-import edu.univ.lms.domain.User;
+import edu.univ.lms.domain.*;
+import edu.univ.lms.repository.*;
+import edu.univ.lms.service.*;
+import edu.univ.lms.service.impl.*;
+import edu.univ.lms.observer.*;
 
-import edu.univ.lms.repository.BookRepository;
-import edu.univ.lms.repository.BorrowingRepository;
-import edu.univ.lms.repository.UserRepository;
+import java.util.Scanner;
 
-import edu.univ.lms.service.AuthService;
-import edu.univ.lms.service.BorrowingService;
-import edu.univ.lms.service.LibraryService;
-import edu.univ.lms.service.FineService;
-import edu.univ.lms.service.EmailService;
-import edu.univ.lms.service.ReminderService;
+<span class="nc" id="L11">public class App {</span>
 
-import edu.univ.lms.service.impl.InMemoryAuthService;
-import edu.univ.lms.service.impl.InMemoryBorrowingService;
-import edu.univ.lms.service.impl.InMemoryLibraryService;
-import edu.univ.lms.service.impl.InMemoryFineService;
-import edu.univ.lms.service.impl.MockEmailService;
-import edu.univ.lms.service.impl.InMemoryReminderService;
+    public static void main(String[] args) {
 
-import edu.univ.lms.observer.EmailNotifier;
-import edu.univ.lms.observer.Observer;
+        // --- Setup repositories ---
+<span class="fc" id="L16">        UserRepository userRepo = new UserRepository();</span>
+<span class="fc" id="L17">        MediaRepository mediaRepo = new MediaRepository();  // ← بدل BookRepository</span>
+<span class="fc" id="L18">        BorrowingRepository borrowingRepo = new BorrowingRepository();</span>
 
-import edu.univ.lms.service.UserManagementService;
-import edu.univ.lms.service.impl.InMemoryUserManagementService;
-import edu.univ.lms.domain.OverdueReport;
-/**
- * Entry point of the Library Management System application.
- * Demonstrates core features such as login, borrowing, fine payment,
- * overdue reminders, and media extensions.
- *
- * @author Mohammad
- * @version 1.0
- */
-/**
- * Main application class for the Library System.
- * Runs the demo workflow.
- */
+        // --- Setup services ---
+<span class="fc" id="L21">        AuthService authService = new InMemoryAuthService(userRepo);</span>
+<span class="fc" id="L22">        LibraryService libraryService = new InMemoryLibraryService();</span>
+<span class="fc" id="L23">        BorrowingService borrowingService = new InMemoryBorrowingService(borrowingRepo);</span>
+<span class="fc" id="L24">        FineService fineService = new InMemoryFineService();</span>
+<span class="fc" id="L25">        EmailService realEmail = new RealEmailService(</span>
+                &quot;derghamdawa@gmail.com&quot;,
+                &quot;vbmy bcmr pcxv bbcs&quot;     // كلمة المرور التي أعطاها لك جوجل (16 حرف)
+        );
 
-<span class="nc" id="L44">public class App {</span>
-    /**
-     * Main method that runs the demo workflow for all sprints.
-     *
-     * @param args command-line arguments
-     * @throws Exception for reflection operations during overdue testing
-     */
+<span class="fc" id="L30">        ReminderService reminderService =</span>
+                new InMemoryReminderService(userRepo, new EmailNotifier(realEmail));
 
-    public static void main(String[] args) throws Exception {
 
-        // --- Create Repositories ---
-<span class="nc" id="L55">        UserRepository userRepo = new UserRepository();</span>
-<span class="nc" id="L56">        BookRepository bookRepo = new BookRepository();</span>
-<span class="nc" id="L57">        BorrowingRepository borrowingRepo = new BorrowingRepository();</span>
+        // --- Sample admin user ---
+<span class="fc" id="L35">        userRepo.add(new User(&quot;mohammad&quot;, &quot;12345&quot;, &quot;USER&quot;, &quot;S12217533@stu.najah.edu&quot;));</span>
 
-        // --- Create Services ---
-<span class="nc" id="L60">        AuthService authService = new InMemoryAuthService(userRepo);</span>
-<span class="nc" id="L61">        LibraryService libraryService = new InMemoryLibraryService(bookRepo);</span>
-<span class="nc" id="L62">        BorrowingService borrowingService = new InMemoryBorrowingService(borrowingRepo);</span>
-<span class="nc" id="L63">        FineService fineService = new InMemoryFineService();</span>
+        // --- Seed sample Books ---
+<span class="fc" id="L38">        libraryService.addItem(new Book(&quot;111&quot;, &quot;Clean Code&quot;, &quot;Robert Martin&quot;));</span>
+<span class="fc" id="L39">        libraryService.addItem(new Book(&quot;222&quot;, &quot;Effective Java&quot;, &quot;Joshua Bloch&quot;));</span>
+<span class="fc" id="L40">        libraryService.addItem(new Book(&quot;333&quot;, &quot;Design Patterns&quot;, &quot;GoF&quot;));</span>
 
-        // --- Sample User ---
-<span class="nc" id="L66">        User admin = new User(&quot;admin&quot;, &quot;1234&quot;, &quot;ADMIN&quot;);</span>
-<span class="nc" id="L67">        userRepo.add(admin);</span>
+        // --- Seed sample CDs ---
+<span class="fc" id="L43">        libraryService.addItem(new CD(&quot;CD1&quot;, &quot;Top Hits&quot;, &quot;Some Artist&quot;));</span>
+<span class="fc" id="L44">        libraryService.addItem(new CD(&quot;CD2&quot;, &quot;Classic Mix&quot;, &quot;Various&quot;));</span>
 
-        // --- Sample Books ---
-<span class="nc" id="L70">        Book b1 = new Book(&quot;111&quot;, &quot;Clean Code&quot;, &quot;Robert Martin&quot;);</span>
-<span class="nc" id="L71">        Book b2 = new Book(&quot;222&quot;, &quot;Effective Java&quot;, &quot;Joshua Bloch&quot;);</span>
 
-<span class="nc" id="L73">        libraryService.addBook(b1);</span>
-<span class="nc" id="L74">        libraryService.addBook(b2);</span>
 
-        // --- Login ---
-<span class="nc" id="L77">        System.out.println(&quot;\nLogging in...&quot;);</span>
-<span class="nc" id="L78">        authService.login(&quot;admin&quot;, &quot;1234&quot;);</span>
+<span class="fc" id="L48">        Scanner sc = new Scanner(System.in);</span>
+<span class="fc" id="L49">        User current = null;</span>
 
-        // --- Search Demo ---
-<span class="nc" id="L81">        System.out.println(&quot;\nSearching for title 'Clean Code'&quot;);</span>
-<span class="nc" id="L82">        System.out.println(libraryService.searchByTitle(&quot;Clean Code&quot;));</span>
+        while (true) {
 
-        // --- Borrow Book ---
-<span class="nc" id="L85">        System.out.println(&quot;\nTrying to borrow 'Clean Code'&quot;);</span>
-<span class="nc" id="L86">        boolean ok = borrowingService.borrowBook(admin, b1);</span>
-<span class="nc" id="L87">        System.out.println(&quot;Borrow result = &quot; + ok);</span>
+            // ====================== LOGIN ===========================
+<span class="fc bfc" id="L54" title="All 2 branches covered.">            if (current == null) {</span>
 
-        // --- Fine Demo ---
-<span class="nc" id="L90">        admin.getFine().add(50);</span>
-<span class="nc" id="L91">        System.out.println(&quot;Initial fine = &quot; + admin.getFine().getBalance());</span>
-<span class="nc" id="L92">        fineService.payFine(admin, 20);</span>
-<span class="nc" id="L93">        fineService.payFine(admin, 50);</span>
+<span class="fc" id="L56">                System.out.println(&quot;\n===== Library System =====&quot;);</span>
+<span class="fc" id="L57">                System.out.println(&quot;1) Login&quot;);</span>
+<span class="fc" id="L58">                System.out.println(&quot;0) Exit&quot;);</span>
+<span class="fc" id="L59">                System.out.print(&quot;Choose: &quot;);</span>
 
-        // --- Force Overdue (Book) ---
-<span class="nc" id="L96">        System.out.println(&quot;\n--- Forcing overdue for testing reminders ---&quot;);</span>
-<span class="nc" id="L97">        admin.getBorrowings().get(0).forceOverdue();</span>
+<span class="fc" id="L61">                int choice = sc.nextInt();</span>
+<span class="fc" id="L62">                sc.nextLine();</span>
 
-        // --- Reminder Demo ---
-<span class="nc" id="L100">        EmailService emailService = new MockEmailService();</span>
-<span class="nc" id="L101">        Observer emailNotifier = new EmailNotifier(emailService);</span>
-<span class="nc" id="L102">        ReminderService reminderService =</span>
-                new InMemoryReminderService(userRepo, emailNotifier);
+<span class="fc bfc" id="L64" title="All 2 branches covered.">                if (choice == 1) {</span>
+<span class="fc" id="L65">                    System.out.print(&quot;Username: &quot;);</span>
+<span class="fc" id="L66">                    String u = sc.nextLine();</span>
 
-<span class="nc" id="L105">        System.out.println(&quot;\n--- Sending reminders ---&quot;);</span>
-<span class="nc" id="L106">        reminderService.sendOverdueReminders();</span>
-// --- Sprint 5.3: Mixed media overdue report ---
-<span class="nc" id="L108">        System.out.println(&quot;\n--- Overdue report (books + CDs) ---&quot;);</span>
-<span class="nc" id="L109">        OverdueReport report = borrowingService.generateOverdueReport(admin);</span>
-<span class="nc" id="L110">        System.out.println(report);</span>
+<span class="fc" id="L68">                    System.out.print(&quot;Password: &quot;);</span>
+<span class="fc" id="L69">                    String p = sc.nextLine();</span>
 
-        // --- Sprint 5: Borrow CD ---
-<span class="nc" id="L113">        System.out.println(&quot;\n--- Borrowing CD (Sprint 5) ---&quot;);</span>
-<span class="nc" id="L114">        CD cd1 = new CD(&quot;CD-1&quot;, &quot;Top Hits&quot;, &quot;Some Artist&quot;);</span>
-<span class="nc" id="L115">        boolean cdOk = borrowingService.borrowBook(admin, cd1);</span>
-<span class="nc" id="L116">        System.out.println(&quot;Borrow CD result = &quot; + cdOk);</span>
+<span class="fc" id="L71">                    current = authService.login(u, p);</span>
+<span class="fc bfc" id="L72" title="All 2 branches covered.">                    if (current != null)</span>
+<span class="fc" id="L73">                        System.out.println(&quot;Logged in successfully.&quot;);</span>
+<span class="fc" id="L74">                } else {</span>
+<span class="fc" id="L75">                    System.out.println(&quot;Goodbye!&quot;);</span>
+<span class="fc" id="L76">                    break;</span>
+                }
 
-        // --- Sprint 4: Unregister User ---
-<span class="nc" id="L119">        UserManagementService userManagement =</span>
-                new InMemoryUserManagementService(authService, userRepo);
+<span class="fc" id="L79">            } else {</span>
 
-<span class="nc" id="L122">        System.out.println(&quot;\n--- Trying to remove admin ---&quot;);</span>
-<span class="nc" id="L123">        userManagement.unregisterUser(admin, admin);</span>
-<span class="nc" id="L124">    }</span>
+                // ====================== MAIN MENU ===========================
+<span class="fc" id="L82">                System.out.println(&quot;\n===== Main Menu =====&quot;);</span>
+<span class="fc" id="L83">                System.out.println(&quot;1) Search Item&quot;);</span>
+<span class="fc" id="L84">                System.out.println(&quot;2) Borrow Item&quot;);</span>
+<span class="fc" id="L85">                System.out.println(&quot;3) Pay Fine&quot;);</span>
+<span class="fc" id="L86">                System.out.println(&quot;4) View Overdue Report&quot;);</span>
+<span class="fc" id="L87">                System.out.println(&quot;5) Send Reminder Emails&quot;);</span>
+<span class="fc" id="L88">                System.out.println(&quot;6) Logout&quot;);</span>
+<span class="fc" id="L89">                System.out.println(&quot;7) Mark ALL my items as OVERDUE (TEST)&quot;);</span>
+<span class="fc" id="L90">                System.out.print(&quot;Choose: &quot;);</span>
+
+<span class="fc" id="L92">                int ch = sc.nextInt();</span>
+<span class="fc" id="L93">                sc.nextLine();</span>
+
+<span class="pc bpc" id="L95" title="2 of 8 branches missed.">                switch (ch) {</span>
+
+                    // ----- Search -----
+                    case 1:
+<span class="fc" id="L99">                        System.out.print(&quot;Enter title keyword: &quot;);</span>
+<span class="fc" id="L100">                        String title = sc.nextLine();</span>
+<span class="fc" id="L101">                        System.out.println(libraryService.searchByTitle(title));</span>
+<span class="fc" id="L102">                        break;</span>
+
+                    // ----- Borrow -----
+                    case 2:
+<span class="fc" id="L106">                        System.out.print(&quot;Enter Item ID (Book ISBN / CD ID / DVD ID): &quot;);</span>
+<span class="fc" id="L107">                        String id = sc.nextLine();</span>
+
+<span class="fc" id="L109">                        MediaItem item = libraryService.searchById(id);</span>
+
+<span class="pc bpc" id="L111" title="1 of 2 branches missed.">                        if (item == null) {</span>
+<span class="nc" id="L112">                            System.out.println(&quot;Item not found.&quot;);</span>
+                        } else {
+<span class="fc" id="L114">                            boolean ok = borrowingService.borrowBook(current, item);</span>
+<span class="fc" id="L115">                            System.out.println(&quot;Borrow result = &quot; + ok);</span>
+                        }
+<span class="fc" id="L117">                        break;</span>
+
+                    // ----- Pay Fine -----
+                    case 3:
+<span class="fc" id="L121">                        System.out.println(&quot;Your fine = &quot; + current.getFine().getBalance());</span>
+<span class="fc" id="L122">                        System.out.print(&quot;Amount to pay: &quot;);</span>
+<span class="fc" id="L123">                        int amount = sc.nextInt();</span>
+<span class="fc" id="L124">                        sc.nextLine();</span>
+<span class="fc" id="L125">                        fineService.payFine(current, amount);</span>
+<span class="fc" id="L126">                        break;</span>
+
+                    // ----- Overdue Report -----
+                    case 4:
+<span class="fc" id="L130">                        borrowingService.checkOverdue(current);</span>
+<span class="fc" id="L131">                        System.out.println(borrowingService.generateOverdueReport(current));</span>
+<span class="fc" id="L132">                        System.out.println(&quot;Your current fine balance = &quot; + current.getFine().getBalance() + &quot; NIS&quot;);</span>
+
+<span class="fc" id="L134">                        break;</span>
+
+                    // ----- Send Reminders -----
+                    case 5:
+<span class="nc" id="L138">                        reminderService.sendOverdueReminders();</span>
+<span class="nc" id="L139">                        break;</span>
+
+                    // ----- Logout -----
+                    case 6:
+<span class="fc" id="L143">                        authService.logout(current.getUsername());</span>
+<span class="fc" id="L144">                        current = null;</span>
+<span class="fc" id="L145">                        System.out.println(&quot;Logged out.&quot;);</span>
+<span class="fc" id="L146">                        break;</span>
+
+                    // ----- Force Overdue -----
+                    case 7:
+<span class="pc bpc" id="L150" title="1 of 2 branches missed.">                        if (current.getBorrowings().isEmpty()) {</span>
+<span class="nc" id="L151">                            System.out.println(&quot;You have no borrowings.&quot;);</span>
+                        } else {
+<span class="fc bfc" id="L153" title="All 2 branches covered.">                            for (Borrowing b : current.getBorrowings()) {</span>
+<span class="fc" id="L154">                                b.forceOverdue();</span>
+<span class="fc" id="L155">                            }</span>
+<span class="fc" id="L156">                            System.out.println(&quot;All your items marked OVERDUE for testing.&quot;);</span>
+                        }
+<span class="fc" id="L158">                        break;</span>
+
+                    default:
+<span class="nc" id="L161">                        System.out.println(&quot;Invalid option.&quot;);</span>
+                }
+<span class="fc" id="L163">            }</span>
+        }
+
+<span class="fc" id="L166">        sc.close();</span>
+<span class="fc" id="L167">    }</span>
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

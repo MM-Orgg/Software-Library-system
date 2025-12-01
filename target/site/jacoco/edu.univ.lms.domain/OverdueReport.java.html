@@ -35,11 +35,11 @@ public class OverdueReport {
      * @param overdueItems list of overdue borrowings
      * @param totalFine    total fine in NIS
      */
-<span class="nc" id="L38">    public OverdueReport(User user, List&lt;Borrowing&gt; overdueItems, int totalFine) {</span>
-<span class="nc" id="L39">        this.user = user;</span>
-<span class="nc" id="L40">        this.overdueItems = overdueItems;</span>
-<span class="nc" id="L41">        this.totalFine = totalFine;</span>
-<span class="nc" id="L42">    }</span>
+<span class="fc" id="L38">    public OverdueReport(User user, List&lt;Borrowing&gt; overdueItems, int totalFine) {</span>
+<span class="fc" id="L39">        this.user = user;</span>
+<span class="fc" id="L40">        this.overdueItems = overdueItems;</span>
+<span class="fc" id="L41">        this.totalFine = totalFine;</span>
+<span class="fc" id="L42">    }</span>
 
     /**
      * Returns the user associated with this report.
@@ -47,7 +47,7 @@ public class OverdueReport {
      * @return the user
      */
     public User getUser() {
-<span class="nc" id="L50">        return user;</span>
+<span class="fc" id="L50">        return user;</span>
     }
 
     /**
@@ -56,7 +56,7 @@ public class OverdueReport {
      * @return list of overdue items
      */
     public List&lt;Borrowing&gt; getOverdueItems() {
-<span class="nc" id="L59">        return overdueItems;</span>
+<span class="fc" id="L59">        return overdueItems;</span>
     }
 
     /**
@@ -65,7 +65,7 @@ public class OverdueReport {
      * @return total fine
      */
     public int getTotalFine() {
-<span class="nc" id="L68">        return totalFine;</span>
+<span class="fc" id="L68">        return totalFine;</span>
     }
 
     /**
@@ -75,22 +75,22 @@ public class OverdueReport {
      */
     @Override
     public String toString() {
-<span class="nc" id="L78">        StringBuilder sb = new StringBuilder();</span>
-<span class="nc" id="L79">        sb.append(&quot;Overdue report for user: &quot;).append(user.getUsername()).append(&quot;\n&quot;);</span>
-<span class="nc" id="L80">        sb.append(&quot;Total fine: &quot;).append(totalFine).append(&quot; NIS\n&quot;);</span>
-<span class="nc" id="L81">        sb.append(&quot;Items:\n&quot;);</span>
+<span class="fc" id="L78">        StringBuilder sb = new StringBuilder();</span>
+<span class="fc" id="L79">        sb.append(&quot;Overdue report for user: &quot;).append(user.getUsername()).append(&quot;\n&quot;);</span>
+<span class="fc" id="L80">        sb.append(&quot;Total fine: &quot;).append(totalFine).append(&quot; NIS\n&quot;);</span>
+<span class="fc" id="L81">        sb.append(&quot;Items:\n&quot;);</span>
 
-<span class="nc bnc" id="L83" title="All 2 branches missed.">        for (Borrowing b : overdueItems) {</span>
-<span class="nc" id="L84">            sb.append(&quot; - &quot;)</span>
-<span class="nc" id="L85">                    .append(b.getItem().getTitle())</span>
-<span class="nc" id="L86">                    .append(&quot; (&quot;)</span>
-<span class="nc" id="L87">                    .append(b.getItem().getClass().getSimpleName())</span>
-<span class="nc" id="L88">                    .append(&quot;), overdue days = &quot;)</span>
-<span class="nc" id="L89">                    .append(b.overdueDays())</span>
-<span class="nc" id="L90">                    .append(&quot;\n&quot;);</span>
-<span class="nc" id="L91">        }</span>
+<span class="fc bfc" id="L83" title="All 2 branches covered.">        for (Borrowing b : overdueItems) {</span>
+<span class="fc" id="L84">            sb.append(&quot; - &quot;)</span>
+<span class="fc" id="L85">                    .append(b.getItem().getTitle())</span>
+<span class="fc" id="L86">                    .append(&quot; (&quot;)</span>
+<span class="fc" id="L87">                    .append(b.getItem().getClass().getSimpleName())</span>
+<span class="fc" id="L88">                    .append(&quot;), overdue days = &quot;)</span>
+<span class="fc" id="L89">                    .append(b.overdueDays())</span>
+<span class="fc" id="L90">                    .append(&quot;\n&quot;);</span>
+<span class="fc" id="L91">        }</span>
 
-<span class="nc" id="L93">        return sb.toString();</span>
+<span class="fc" id="L93">        return sb.toString();</span>
     }
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

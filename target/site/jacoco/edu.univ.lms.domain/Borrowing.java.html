@@ -51,8 +51,8 @@ public class Borrowing {
 <span class="fc" id="L51">		this.startDate = LocalDate.now();</span>
 
 		// Sprint 2 + Sprint 5 rules
-<span class="pc bpc" id="L54" title="1 of 2 branches missed.">		if (item instanceof CD) {</span>
-<span class="nc" id="L55">			this.dueDate = startDate.plusDays(7);   // CDs: 7 days</span>
+<span class="fc bfc" id="L54" title="All 2 branches covered.">		if (item instanceof CD) {</span>
+<span class="fc" id="L55">			this.dueDate = startDate.plusDays(7);   // CDs: 7 days</span>
 		} else {
 <span class="fc" id="L57">			this.dueDate = startDate.plusDays(28);  // Books &amp; others: 28 days</span>
 		}
@@ -65,7 +65,7 @@ public class Borrowing {
 
 	/** @return the borrowed media item */
 	public MediaItem getItem() {
-<span class="nc" id="L68">		return item;</span>
+<span class="fc" id="L68">		return item;</span>
 	}
 
 	/** @return the date borrowing started */
@@ -75,7 +75,7 @@ public class Borrowing {
 
 	/** @return the due date for returning the item */
 	public LocalDate getDueDate() {
-<span class="nc" id="L78">		return dueDate;</span>
+<span class="fc" id="L78">		return dueDate;</span>
 	}
 
 	/**
@@ -93,10 +93,10 @@ public class Borrowing {
 	 * @return number of overdue days, or 0 if not overdue
 	 */
 	public int overdueDays() {
-<span class="nc bnc" id="L96" title="All 2 branches missed.">		if (!isOverdue()) return 0;</span>
+<span class="pc bpc" id="L96" title="1 of 2 branches missed.">		if (!isOverdue()) return 0;</span>
 
-<span class="nc" id="L98">		return (int) java.time.temporal.ChronoUnit.DAYS.between(</span>
-<span class="nc" id="L99">				dueDate, LocalDate.now()</span>
+<span class="fc" id="L98">		return (int) java.time.temporal.ChronoUnit.DAYS.between(</span>
+<span class="fc" id="L99">				dueDate, LocalDate.now()</span>
 		);
 	}
 
@@ -106,7 +106,7 @@ public class Borrowing {
 	 * Sets dueDate = today - 5 days.
 	 */
 	public void forceOverdue() {
-<span class="nc" id="L109">		this.dueDate = LocalDate.now().minusDays(5);</span>
-<span class="nc" id="L110">	}</span>
+<span class="fc" id="L109">		this.dueDate = LocalDate.now().minusDays(5);</span>
+<span class="fc" id="L110">	}</span>
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

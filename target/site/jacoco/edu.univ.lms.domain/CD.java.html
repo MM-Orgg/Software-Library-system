@@ -31,28 +31,28 @@ public class CD extends MediaItem {
      * @param artist creator/artist
      */
     public CD(String id, String title, String artist) {
-<span class="nc" id="L34">        super(id);</span>
-<span class="nc" id="L35">        this.title = title;</span>
-<span class="nc" id="L36">        this.artist = artist;</span>
-<span class="nc" id="L37">    }</span>
+<span class="fc" id="L34">        super(id);</span>
+<span class="fc" id="L35">        this.title = title;</span>
+<span class="fc" id="L36">        this.artist = artist;</span>
+<span class="fc" id="L37">    }</span>
 
     /** @return the CD title */
     @Override
     public String getTitle() {
-<span class="nc" id="L42">        return title;</span>
+<span class="fc" id="L42">        return title;</span>
     }
 
     /** @return the artist or creator */
     @Override
     public String getCreator() {
-<span class="nc" id="L48">        return artist;</span>
+<span class="fc" id="L48">        return artist;</span>
     }
 
     @Override
     public String toString() {
-<span class="nc" id="L53">        return &quot;CD{id='&quot; + getId() + &quot;', title='&quot; + title +</span>
+<span class="fc" id="L53">        return &quot;CD{id='&quot; + getId() + &quot;', title='&quot; + title +</span>
                 &quot;', artist='&quot; + artist +
-<span class="nc" id="L55">                &quot;', available=&quot; + isAvailable() + &quot;}&quot;;</span>
+<span class="fc" id="L55">                &quot;', available=&quot; + isAvailable() + &quot;}&quot;;</span>
     }
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

@@ -37,6 +37,8 @@ public class User {
     /** List of active and historical borrowings. */
     private final List<Borrowing> borrowings = new ArrayList<>();
 
+    private String email;
+
     // --------------------------------------------------------------------
     //  Constructors
     // --------------------------------------------------------------------
@@ -47,12 +49,15 @@ public class User {
      * @param username unique identifier
      * @param password login password
      * @param role     user role ("ADMIN" or "USER")
+     * @param email     user email
      */
-    public User(String username, String password, String role) {
+    public User(String username, String password, String role, String email) {
         this.username = username;
         this.password = password;
         this.role = role;
+        this.email = email;
     }
+
 
     /**
      * Creates a regular user with role {@code USER}.
@@ -136,6 +141,6 @@ public class User {
      * @return email address for the user
      */
     public String getEmail() {
-        return username + "@gmail.com";
+        return email;
     }
 }

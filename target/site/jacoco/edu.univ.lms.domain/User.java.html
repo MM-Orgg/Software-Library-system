@@ -32,10 +32,12 @@ public class User {
     private final String role;
 
     /** Fine account associated with the user. */
-<span class="pc" id="L35">    private final Fine fine = new Fine();</span>
+<span class="fc" id="L35">    private final Fine fine = new Fine();</span>
 
     /** List of active and historical borrowings. */
-<span class="pc" id="L38">    private final List&lt;Borrowing&gt; borrowings = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L38">    private final List&lt;Borrowing&gt; borrowings = new ArrayList&lt;&gt;();</span>
+
+    private String email;
 
     // --------------------------------------------------------------------
     //  Constructors
@@ -47,12 +49,15 @@ public class User {
      * @param username unique identifier
      * @param password login password
      * @param role     user role (&quot;ADMIN&quot; or &quot;USER&quot;)
+     * @param email     user email
      */
-<span class="fc" id="L51">    public User(String username, String password, String role) {</span>
-<span class="fc" id="L52">        this.username = username;</span>
-<span class="fc" id="L53">        this.password = password;</span>
-<span class="fc" id="L54">        this.role = role;</span>
-<span class="fc" id="L55">    }</span>
+<span class="fc" id="L54">    public User(String username, String password, String role, String email) {</span>
+<span class="fc" id="L55">        this.username = username;</span>
+<span class="fc" id="L56">        this.password = password;</span>
+<span class="fc" id="L57">        this.role = role;</span>
+<span class="fc" id="L58">        this.email = email;</span>
+<span class="fc" id="L59">    }</span>
+
 
     /**
      * Creates a regular user with role {@code USER}.
@@ -60,11 +65,11 @@ public class User {
      * @param username unique identifier
      * @param password login password
      */
-<span class="nc" id="L63">    public User(String username, String password) {</span>
-<span class="nc" id="L64">        this.username = username;</span>
-<span class="nc" id="L65">        this.password = password;</span>
-<span class="nc" id="L66">        this.role = &quot;USER&quot;; // default role</span>
-<span class="nc" id="L67">    }</span>
+<span class="fc" id="L68">    public User(String username, String password) {</span>
+<span class="fc" id="L69">        this.username = username;</span>
+<span class="fc" id="L70">        this.password = password;</span>
+<span class="fc" id="L71">        this.role = &quot;USER&quot;; // default role</span>
+<span class="fc" id="L72">    }</span>
 
     // --------------------------------------------------------------------
     //  Getters
@@ -76,7 +81,7 @@ public class User {
      * @return username string
      */
     public String getUsername() {
-<span class="fc" id="L79">        return username;</span>
+<span class="fc" id="L84">        return username;</span>
     }
 
     /**
@@ -85,7 +90,7 @@ public class User {
      * @return user role
      */
     public String getRole() {
-<span class="nc" id="L88">        return role;</span>
+<span class="nc" id="L93">        return role;</span>
     }
 
     /**
@@ -94,7 +99,7 @@ public class User {
      * @return {@link Fine} object
      */
     public Fine getFine() {
-<span class="fc" id="L97">        return fine;</span>
+<span class="fc" id="L102">        return fine;</span>
     }
 
     /**
@@ -103,7 +108,7 @@ public class User {
      * @return list of borrowings
      */
     public List&lt;Borrowing&gt; getBorrowings() {
-<span class="fc" id="L106">        return borrowings;</span>
+<span class="fc" id="L111">        return borrowings;</span>
     }
 
     // --------------------------------------------------------------------
@@ -116,7 +121,7 @@ public class User {
      * @return true if user's role is ADMIN, otherwise false
      */
     public boolean isAdmin() {
-<span class="nc" id="L119">        return &quot;ADMIN&quot;.equalsIgnoreCase(role);</span>
+<span class="fc" id="L124">        return &quot;ADMIN&quot;.equalsIgnoreCase(role);</span>
     }
 
     /**
@@ -126,7 +131,7 @@ public class User {
      * @return true if passwords match, otherwise false
      */
     public boolean authenticate(String password) {
-<span class="fc" id="L129">        return this.password.equals(password);</span>
+<span class="fc" id="L134">        return this.password.equals(password);</span>
     }
 
     /**
@@ -136,7 +141,7 @@ public class User {
      * @return email address for the user
      */
     public String getEmail() {
-<span class="fc" id="L139">        return username + &quot;@gmail.com&quot;;</span>
+<span class="fc" id="L144">        return email;</span>
     }
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

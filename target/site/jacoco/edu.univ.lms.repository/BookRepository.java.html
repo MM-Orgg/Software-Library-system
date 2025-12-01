@@ -25,7 +25,7 @@ import java.util.List;
      * @return all stored books
      */
     public List&lt;Book&gt; findAll() {
-<span class="nc" id="L28">        return books;</span>
+<span class="fc" id="L28">        return books;</span>
     }
 
     /**
@@ -35,12 +35,12 @@ import java.util.List;
      * @return the matching book, or null if not found
      */
     public Book findByIsbn(String isbn) {
-<span class="nc bnc" id="L38" title="All 2 branches missed.">        for (Book b : books) {</span>
-<span class="nc bnc" id="L39" title="All 2 branches missed.">            if (b.getIsbn().equalsIgnoreCase(isbn)) {</span>
-<span class="nc" id="L40">                return b;</span>
+<span class="fc bfc" id="L38" title="All 2 branches covered.">        for (Book b : books) {</span>
+<span class="fc bfc" id="L39" title="All 2 branches covered.">            if (b.getIsbn().equalsIgnoreCase(isbn)) {</span>
+<span class="fc" id="L40">                return b;</span>
             }
-<span class="nc" id="L42">        }</span>
-<span class="nc" id="L43">        return null;</span>
+<span class="fc" id="L42">        }</span>
+<span class="fc" id="L43">        return null;</span>
     }
 
     /**
@@ -52,7 +52,7 @@ import java.util.List;
     public List&lt;Book&gt; findByTitle(String title) {
 <span class="fc" id="L53">        List&lt;Book&gt; result = new ArrayList&lt;&gt;();</span>
 <span class="fc bfc" id="L54" title="All 2 branches covered.">        for (Book b : books) {</span>
-<span class="pc bpc" id="L55" title="1 of 2 branches missed.">            if (b.getTitle().toLowerCase().contains(title.toLowerCase())) {</span>
+<span class="fc bfc" id="L55" title="All 2 branches covered.">            if (b.getTitle().toLowerCase().contains(title.toLowerCase())) {</span>
 <span class="fc" id="L56">                result.add(b);</span>
             }
 <span class="fc" id="L58">        }</span>
@@ -66,13 +66,13 @@ import java.util.List;
      * @return list of books by that author
      */
     public List&lt;Book&gt; findByAuthor(String author) {
-<span class="nc" id="L69">        List&lt;Book&gt; result = new ArrayList&lt;&gt;();</span>
-<span class="nc bnc" id="L70" title="All 2 branches missed.">        for (Book b : books) {</span>
-<span class="nc bnc" id="L71" title="All 2 branches missed.">            if (b.getCreator().equalsIgnoreCase(author)) {</span>
-<span class="nc" id="L72">                result.add(b);</span>
+<span class="fc" id="L69">        List&lt;Book&gt; result = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L70" title="All 2 branches covered.">        for (Book b : books) {</span>
+<span class="fc bfc" id="L71" title="All 2 branches covered.">            if (b.getCreator().equalsIgnoreCase(author)) {</span>
+<span class="fc" id="L72">                result.add(b);</span>
             }
-<span class="nc" id="L74">        }</span>
-<span class="nc" id="L75">        return result;</span>
+<span class="fc" id="L74">        }</span>
+<span class="fc" id="L75">        return result;</span>
     }
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

@@ -1,7 +1,7 @@
 package edu.univ.lms;
 
 import edu.univ.lms.domain.Book;
-import edu.univ.lms.repository.BookRepository;
+import edu.univ.lms.domain.MediaItem;
 import edu.univ.lms.service.LibraryService;
 import edu.univ.lms.service.impl.InMemoryLibraryService;
 import org.junit.jupiter.api.Test;
@@ -13,26 +13,26 @@ import static org.junit.jupiter.api.Assertions.*;
 public class LibraryServiceTest {
 
   @Test
-  void testAddAndSearchBook() {
-    BookRepository repo = new BookRepository();
-    LibraryService svc = new InMemoryLibraryService(repo);
+  void testAddAndSearchItem() {
+    LibraryService svc = new InMemoryLibraryService();
 
-    Book b = new Book("111", "Clean Code", "Robert Martin");
-    svc.addBook(b);
+    svc.addItem(new Book("111", "Clean Code", "Robert Martin"));
 
-    List<Book> result = svc.searchByTitle("Clean Code");
+    List<MediaItem> found = svc.searchByTitle("Clean");
 
-    assertEquals(1, result.size());
-    assertEquals("Clean Code", result.get(0).getTitle());
+    assertEquals(1, found.size());
+    assertEquals("Clean Code", found.get(0).getTitle());
   }
 
   @Test
-  void testSearchNotFound() {
-    BookRepository repo = new BookRepository();
-    LibraryService svc = new InMemoryLibraryService(repo);
+  void testSearchById() {
+    LibraryService svc = new InMemoryLibraryService();
 
-    List<Book> result = svc.searchByTitle("Nothing");
+    svc.addItem(new Book("222", "Effective Java", "Joshua Bloch"));
 
-    assertTrue(result.isEmpty());
+    MediaItem item = svc.searchById("222");
+
+    assertNotNull(item);
+    assertEquals("Effective Java", item.getTitle());
   }
 }

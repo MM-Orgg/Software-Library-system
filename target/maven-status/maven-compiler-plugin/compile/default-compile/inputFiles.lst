@@ -11,6 +11,7 @@ C:\Users\dell\Desktop\Software-Library-system\src\main\java\edu\univ\lms\observe
 C:\Users\dell\Desktop\Software-Library-system\src\main\java\edu\univ\lms\observer\Observer.java
 C:\Users\dell\Desktop\Software-Library-system\src\main\java\edu\univ\lms\repository\BookRepository.java
 C:\Users\dell\Desktop\Software-Library-system\src\main\java\edu\univ\lms\repository\BorrowingRepository.java
+C:\Users\dell\Desktop\Software-Library-system\src\main\java\edu\univ\lms\repository\MediaRepository.java
 C:\Users\dell\Desktop\Software-Library-system\src\main\java\edu\univ\lms\repository\UserRepository.java
 C:\Users\dell\Desktop\Software-Library-system\src\main\java\edu\univ\lms\service\AuthService.java
 C:\Users\dell\Desktop\Software-Library-system\src\main\java\edu\univ\lms\service\BorrowingService.java
@@ -26,7 +27,7 @@ C:\Users\dell\Desktop\Software-Library-system\src\main\java\edu\univ\lms\service
 C:\Users\dell\Desktop\Software-Library-system\src\main\java\edu\univ\lms\service\impl\InMemoryLibraryService.java
 C:\Users\dell\Desktop\Software-Library-system\src\main\java\edu\univ\lms\service\impl\InMemoryReminderService.java
 C:\Users\dell\Desktop\Software-Library-system\src\main\java\edu\univ\lms\service\impl\InMemoryUserManagementService.java
-C:\Users\dell\Desktop\Software-Library-system\src\main\java\edu\univ\lms\service\impl\MockEmailService.java
+C:\Users\dell\Desktop\Software-Library-system\src\main\java\edu\univ\lms\service\impl\RealEmailService.java
 C:\Users\dell\Desktop\Software-Library-system\src\main\java\edu\univ\lms\service\LibraryService.java
 C:\Users\dell\Desktop\Software-Library-system\src\main\java\edu\univ\lms\service\ReminderService.java
 C:\Users\dell\Desktop\Software-Library-system\src\main\java\edu\univ\lms\service\UserManagementService.java

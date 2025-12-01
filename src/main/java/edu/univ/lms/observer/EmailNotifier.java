@@ -23,10 +23,21 @@ public class EmailNotifier implements Observer {
      */
     @Override
     public void notify(User user, String message) {
+
+        String formattedBody =
+                "Dear " + user.getUsername() + ",\n\n" +
+                        "This is a friendly reminder from the Library Management System.\n\n" +
+                        "Our records show that you currently have overdue items that require your attention:\n\n" +
+                        message + "\n" +
+                        "Please return the items as soon as possible to avoid additional fines.\n\n" +
+                        "If you have already returned them, please ignore this message.\n\n" +
+                        "Thank you for your cooperation.\n" +
+                        "Library Management System";
+
         emailService.sendEmail(
-                user.getUsername() + "@gmail.com",
-                "Library Reminder",
-                message
+                user.getEmail(),
+                "📚 Library Overdue Notice – Action Required",
+                formattedBody
         );
     }
 }

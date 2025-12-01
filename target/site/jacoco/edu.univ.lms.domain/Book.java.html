@@ -55,7 +55,7 @@ public class Book extends MediaItem {
    */
   @Override
   public String getCreator() {
-<span class="nc" id="L58">    return author;</span>
+<span class="fc" id="L58">    return author;</span>
   }
 
   /**
@@ -64,7 +64,7 @@ public class Book extends MediaItem {
    * @return ISBN string
    */
   public String getIsbn() {
-<span class="nc" id="L67">    return getId();</span>
+<span class="fc" id="L67">    return getId();</span>
   }
 
   /**
@@ -74,10 +74,10 @@ public class Book extends MediaItem {
    */
   @Override
   public String toString() {
-<span class="nc" id="L77">    return &quot;Book{isbn='&quot; + getId() +</span>
+<span class="fc" id="L77">    return &quot;Book{isbn='&quot; + getId() +</span>
             &quot;', title='&quot; + title +
             &quot;', author='&quot; + author +
-<span class="nc" id="L80">            &quot;', available=&quot; + isAvailable() +</span>
+<span class="fc" id="L80">            &quot;', available=&quot; + isAvailable() +</span>
             &quot;}&quot;;
   }
 }

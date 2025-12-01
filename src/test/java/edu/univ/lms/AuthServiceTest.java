@@ -11,25 +11,26 @@ import static org.junit.jupiter.api.Assertions.*;
 public class AuthServiceTest {
 
   @Test
-  void testLoginSuccess() {
+  void testValidLogin() {
     UserRepository repo = new UserRepository();
-    AuthService svc = new InMemoryAuthService(repo);
+    repo.add(new User("mohammad", "12345", "USER", "test@gmail.com"));
 
-    User u = new User("admin", "1234", "ADMIN");
-    repo.add(u);
+    AuthService auth = new InMemoryAuthService(repo);
 
-    User result = svc.login("admin", "1234");
+    User result = auth.login("mohammad", "12345");
 
     assertNotNull(result);
-    assertEquals("admin", result.getUsername());
+    assertEquals("mohammad", result.getUsername());
   }
 
   @Test
-  void testLoginFail() {
+  void testInvalidLogin() {
     UserRepository repo = new UserRepository();
-    AuthService svc = new InMemoryAuthService(repo);
+    repo.add(new User("mohammad", "12345", "USER", "a@gmail.com"));
 
-    User result = svc.login("notExist", "1234");
+    AuthService auth = new InMemoryAuthService(repo);
+
+    User result = auth.login("wrong", "111");
 
     assertNull(result);
   }

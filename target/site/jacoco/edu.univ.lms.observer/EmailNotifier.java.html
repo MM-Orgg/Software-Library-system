@@ -23,11 +23,22 @@ public class EmailNotifier implements Observer {
      */
     @Override
     public void notify(User user, String message) {
-<span class="fc" id="L26">        emailService.sendEmail(</span>
-<span class="fc" id="L27">                user.getUsername() + &quot;@gmail.com&quot;,</span>
-                &quot;Library Reminder&quot;,
-                message
+
+<span class="fc" id="L27">        String formattedBody =</span>
+<span class="fc" id="L28">                &quot;Dear &quot; + user.getUsername() + &quot;,\n\n&quot; +</span>
+                        &quot;This is a friendly reminder from the Library Management System.\n\n&quot; +
+                        &quot;Our records show that you currently have overdue items that require your attention:\n\n&quot; +
+                        message + &quot;\n&quot; +
+                        &quot;Please return the items as soon as possible to avoid additional fines.\n\n&quot; +
+                        &quot;If you have already returned them, please ignore this message.\n\n&quot; +
+                        &quot;Thank you for your cooperation.\n&quot; +
+                        &quot;Library Management System&quot;;
+
+<span class="fc" id="L37">        emailService.sendEmail(</span>
+<span class="fc" id="L38">                user.getEmail(),</span>
+                &quot;📚 Library Overdue Notice – Action Required&quot;,
+                formattedBody
         );
-<span class="fc" id="L31">    }</span>
+<span class="fc" id="L42">    }</span>
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

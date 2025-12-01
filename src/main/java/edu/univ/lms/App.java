@@ -22,11 +22,17 @@ public class App {
         LibraryService libraryService = new InMemoryLibraryService();
         BorrowingService borrowingService = new InMemoryBorrowingService(borrowingRepo);
         FineService fineService = new InMemoryFineService();
+        EmailService realEmail = new RealEmailService(
+                "derghamdawa@gmail.com",
+                "vbmy bcmr pcxv bbcs"     // كلمة المرور التي أعطاها لك جوجل (16 حرف)
+        );
+
         ReminderService reminderService =
-                new InMemoryReminderService(userRepo, new EmailNotifier(new MockEmailService()));
+                new InMemoryReminderService(userRepo, new EmailNotifier(realEmail));
+
 
         // --- Sample admin user ---
-        userRepo.add(new User("admin", "1234", "ADMIN"));
+        userRepo.add(new User("mohammad", "12345", "USER", "S12217533@stu.najah.edu"));
 
         // --- Seed sample Books ---
         libraryService.addItem(new Book("111", "Clean Code", "Robert Martin"));
@@ -37,9 +43,7 @@ public class App {
         libraryService.addItem(new CD("CD1", "Top Hits", "Some Artist"));
         libraryService.addItem(new CD("CD2", "Classic Mix", "Various"));
 
-        // --- Sample normal users ---
-        userRepo.add(new User("mohammad", "12345", "USER"));
-        userRepo.add(new User("ali", "1111", "USER"));
+
 
         Scanner sc = new Scanner(System.in);
         User current = null;

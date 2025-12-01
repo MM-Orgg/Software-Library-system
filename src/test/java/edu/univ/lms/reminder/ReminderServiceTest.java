@@ -1,49 +1,50 @@
 package edu.univ.lms.reminder;
 
 import edu.univ.lms.domain.Book;
+import edu.univ.lms.domain.Borrowing;
 import edu.univ.lms.domain.User;
+import edu.univ.lms.observer.EmailNotifier;
 import edu.univ.lms.repository.UserRepository;
 import edu.univ.lms.service.EmailService;
+import edu.univ.lms.service.ReminderService;
 import edu.univ.lms.service.impl.InMemoryReminderService;
-import edu.univ.lms.observer.EmailNotifier;
 import org.junit.jupiter.api.Test;
 
-import java.lang.reflect.Field;
-import java.time.LocalDate;
-
-import static org.mockito.Mockito.*;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class ReminderServiceTest {
 
+    static class FakeEmail implements EmailService {
+        boolean sent = false;
+
+        @Override
+        public void sendEmail(String to, String subject, String body) {
+            sent = true;
+        }
+    }
+
     @Test
-    void testReminderSendsEmailToOverdueUsers() throws Exception {
+    void testReminderSentWhenOverdue() {
 
-        // mock email service
-        EmailService emailService = mock(EmailService.class);
-        EmailNotifier notifier = new EmailNotifier(emailService);
-
-        // repo with one user
         UserRepository repo = new UserRepository();
-        User u = new User("moh","123","USER");
+
+        User u = new User("user", "111", "USER", "u@gmail.com");
+
+        // إنشاء Borrowing وربطه باليوزر
+        Borrowing b = new Borrowing(u, new Book("111", "Clean Code", "Martin"));
+        b.forceOverdue(); // نجعله overdue
+
+        // إضافته على قائمة اليوزر
+        u.getBorrowings().add(b);
+
         repo.add(u);
 
-        // book & borrow
-        Book b = new Book("111","Java","Author");
-        u.getBorrowings().add(new edu.univ.lms.domain.Borrowing(u,b));
+        FakeEmail fake = new FakeEmail();
+        ReminderService reminder =
+                new InMemoryReminderService(repo, new EmailNotifier(fake));
 
-        // force overdue
-        Field f = u.getBorrowings().get(0).getClass().getDeclaredField("dueDate");
-        f.setAccessible(true);
-        f.set(u.getBorrowings().get(0), LocalDate.now().minusDays(3));
+        reminder.sendOverdueReminders();
 
-        // run service
-        InMemoryReminderService service =
-                new InMemoryReminderService(repo, notifier);
-
-        service.sendOverdueReminders();
-
-        // verify email was sent once
-        verify(emailService, times(1))
-                .sendEmail(eq(u.getEmail()), anyString(), anyString());
+        assertTrue(fake.sent);
     }
 }

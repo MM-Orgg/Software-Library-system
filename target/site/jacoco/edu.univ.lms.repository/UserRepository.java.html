@@ -38,10 +38,10 @@ import java.util.List;
      */
     public User findByUsername(String username) {
 <span class="fc bfc" id="L40" title="All 2 branches covered.">        for (User u : users) {</span>
-<span class="pc bpc" id="L41" title="1 of 2 branches missed.">            if (u.getUsername().equalsIgnoreCase(username)) {</span>
+<span class="fc bfc" id="L41" title="All 2 branches covered.">            if (u.getUsername().equalsIgnoreCase(username)) {</span>
 <span class="fc" id="L42">                return u;</span>
             }
-<span class="nc" id="L44">        }</span>
+<span class="fc" id="L44">        }</span>
 <span class="fc" id="L45">        return null;</span>
     }
 
@@ -51,7 +51,7 @@ import java.util.List;
      * @param user the user to remove
      */
     public void remove(User user) {
-<span class="nc" id="L54">        users.remove(user);</span>
-<span class="nc" id="L55">    }</span>
+<span class="fc" id="L54">        users.remove(user);</span>
+<span class="fc" id="L55">    }</span>
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>
