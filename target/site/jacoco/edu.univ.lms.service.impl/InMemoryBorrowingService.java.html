@@ -9,6 +9,7 @@ import edu.univ.lms.service.fine.FineStrategy;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.logging.Logger;
 
 /**
  * Simple in-memory implementation of borrowing logic.
@@ -17,6 +18,7 @@ import java.util.List;
  */
 public class InMemoryBorrowingService implements BorrowingService {
 
+<span class="fc" id="L21">    private static final Logger LOGGER = Logger.getLogger(InMemoryBorrowingService.class.getName());</span>
     private final BorrowingRepository repo;
 
     /**
@@ -24,9 +26,9 @@ public class InMemoryBorrowingService implements BorrowingService {
      *
      * @param repo storage for all borrowings in the system
      */
-<span class="fc" id="L27">    public InMemoryBorrowingService(BorrowingRepository repo) {</span>
-<span class="fc" id="L28">        this.repo = repo;</span>
-<span class="fc" id="L29">    }</span>
+<span class="fc" id="L29">    public InMemoryBorrowingService(BorrowingRepository repo) {</span>
+<span class="fc" id="L30">        this.repo = repo;</span>
+<span class="fc" id="L31">    }</span>
 
     /**
      * Selects the appropriate fine strategy based on item type.
@@ -35,11 +37,11 @@ public class InMemoryBorrowingService implements BorrowingService {
      * @return FineStrategy implementation
      */
     private FineStrategy getStrategy(MediaItem item) {
-<span class="pc bpc" id="L38" title="1 of 2 branches missed.">        if (item instanceof CD) return new CDFineStrategy();       // 20 NIS/day</span>
-<span class="pc bpc" id="L39" title="1 of 2 branches missed.">        if (item instanceof Book) return new BookFineStrategy();   // 10 NIS/day</span>
+<span class="pc bpc" id="L40" title="1 of 2 branches missed.">        if (item instanceof CD) return new CDFineStrategy();       // 20 NIS/day</span>
+<span class="pc bpc" id="L41" title="1 of 2 branches missed.">        if (item instanceof Book) return new BookFineStrategy();   // 10 NIS/day</span>
 
         // Default rule (fallback)
-<span class="nc" id="L42">        return days -&gt; days * 10;</span>
+<span class="nc" id="L44">        return days -&gt; days * 10;</span>
     }
 
     /**
@@ -53,29 +55,29 @@ public class InMemoryBorrowingService implements BorrowingService {
     @Override
     public boolean borrowBook(User user, MediaItem item) {
 
-<span class="fc bfc" id="L56" title="All 2 branches covered.">        if (!item.isAvailable()) {</span>
-<span class="fc" id="L57">            System.out.println(&quot;Item is not available.&quot;);</span>
-<span class="fc" id="L58">            return false;</span>
+<span class="fc bfc" id="L58" title="All 2 branches covered.">        if (!item.isAvailable()) {</span>
+<span class="fc" id="L59">            LOGGER.warning(&quot;Item is not available.&quot;);</span>
+<span class="fc" id="L60">            return false;</span>
         }
 
-<span class="fc bfc" id="L61" title="All 2 branches covered.">        if (user.getFine().getBalance() &gt; 0) {</span>
-<span class="fc" id="L62">            System.out.println(&quot;You cannot borrow while you have unpaid fines.&quot;);</span>
-<span class="fc" id="L63">            return false;</span>
+<span class="fc bfc" id="L63" title="All 2 branches covered.">        if (user.getFine().getBalance() &gt; 0) {</span>
+<span class="fc" id="L64">            LOGGER.warning(&quot;You cannot borrow while you have unpaid fines.&quot;);</span>
+<span class="fc" id="L65">            return false;</span>
         }
 
-<span class="fc bfc" id="L66" title="All 2 branches covered.">        for (Borrowing br : user.getBorrowings()) {</span>
-<span class="pc bpc" id="L67" title="1 of 2 branches missed.">            if (br.isOverdue()) {</span>
-<span class="fc" id="L68">                System.out.println(&quot;You cannot borrow while you have overdue items.&quot;);</span>
-<span class="fc" id="L69">                return false;</span>
+<span class="fc bfc" id="L68" title="All 2 branches covered.">        for (Borrowing br : user.getBorrowings()) {</span>
+<span class="pc bpc" id="L69" title="1 of 2 branches missed.">            if (br.isOverdue()) {</span>
+<span class="fc" id="L70">                LOGGER.warning(&quot;You cannot borrow while you have overdue items.&quot;);</span>
+<span class="fc" id="L71">                return false;</span>
             }
-<span class="nc" id="L71">        }</span>
+<span class="nc" id="L73">        }</span>
 
-<span class="fc" id="L73">        Borrowing b = new Borrowing(user, item);</span>
-<span class="fc" id="L74">        user.getBorrowings().add(b);</span>
-<span class="fc" id="L75">        repo.add(b);</span>
-<span class="fc" id="L76">        item.setAvailable(false);</span>
+<span class="fc" id="L75">        Borrowing b = new Borrowing(user, item);</span>
+<span class="fc" id="L76">        user.getBorrowings().add(b);</span>
+<span class="fc" id="L77">        repo.add(b);</span>
+<span class="fc" id="L78">        item.setAvailable(false);</span>
 
-<span class="fc" id="L78">        return true;</span>
+<span class="fc" id="L80">        return true;</span>
     }
 
     /**
@@ -85,15 +87,15 @@ public class InMemoryBorrowingService implements BorrowingService {
      */
     @Override
     public void checkOverdue(User user) {
-<span class="fc bfc" id="L88" title="All 2 branches covered.">        for (Borrowing b : user.getBorrowings()) {</span>
-<span class="pc bpc" id="L89" title="1 of 2 branches missed.">            if (b.isOverdue()) {</span>
-<span class="fc" id="L90">                int days = b.overdueDays();</span>
-<span class="fc" id="L91">                FineStrategy strategy = getStrategy(b.getItem());</span>
-<span class="fc" id="L92">                int fine = strategy.calculateFine(days);</span>
-<span class="fc" id="L93">                user.getFine().add(fine);</span>
+<span class="fc bfc" id="L90" title="All 2 branches covered.">        for (Borrowing b : user.getBorrowings()) {</span>
+<span class="pc bpc" id="L91" title="1 of 2 branches missed.">            if (b.isOverdue()) {</span>
+<span class="fc" id="L92">                int days = b.overdueDays();</span>
+<span class="fc" id="L93">                FineStrategy strategy = getStrategy(b.getItem());</span>
+<span class="fc" id="L94">                int fine = strategy.calculateFine(days);</span>
+<span class="fc" id="L95">                user.getFine().add(fine);</span>
             }
-<span class="fc" id="L95">        }</span>
-<span class="fc" id="L96">    }</span>
+<span class="fc" id="L97">        }</span>
+<span class="fc" id="L98">    }</span>
 
     /**
      * Builds an overdue summary containing overdue items
@@ -104,20 +106,20 @@ public class InMemoryBorrowingService implements BorrowingService {
      */
     @Override
     public OverdueReport generateOverdueReport(User user) {
-<span class="fc" id="L107">        List&lt;Borrowing&gt; overdueItems = new ArrayList&lt;&gt;();</span>
-<span class="fc" id="L108">        int totalFine = 0;</span>
+<span class="fc" id="L109">        List&lt;Borrowing&gt; overdueItems = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L110">        int totalFine = 0;</span>
 
-<span class="fc bfc" id="L110" title="All 2 branches covered.">        for (Borrowing b : user.getBorrowings()) {</span>
-<span class="pc bpc" id="L111" title="1 of 2 branches missed.">            if (b.isOverdue()) {</span>
-<span class="fc" id="L112">                overdueItems.add(b);</span>
+<span class="fc bfc" id="L112" title="All 2 branches covered.">        for (Borrowing b : user.getBorrowings()) {</span>
+<span class="pc bpc" id="L113" title="1 of 2 branches missed.">            if (b.isOverdue()) {</span>
+<span class="fc" id="L114">                overdueItems.add(b);</span>
 
-<span class="fc" id="L114">                int days = b.overdueDays();</span>
-<span class="fc" id="L115">                FineStrategy strategy = getStrategy(b.getItem());</span>
-<span class="fc" id="L116">                totalFine += strategy.calculateFine(days);</span>
+<span class="fc" id="L116">                int days = b.overdueDays();</span>
+<span class="fc" id="L117">                FineStrategy strategy = getStrategy(b.getItem());</span>
+<span class="fc" id="L118">                totalFine += strategy.calculateFine(days);</span>
             }
-<span class="fc" id="L118">        }</span>
+<span class="fc" id="L120">        }</span>
 
-<span class="fc" id="L120">        return new OverdueReport(user, overdueItems, totalFine);</span>
+<span class="fc" id="L122">        return new OverdueReport(user, overdueItems, totalFine);</span>
     }
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

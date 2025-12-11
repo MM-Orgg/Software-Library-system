@@ -3,6 +3,7 @@ edu\univ\lms\service\fine\FineStrategyTest.class
 edu\univ\lms\domain\FineTest.class
 edu\univ\lms\reminder\ReminderServiceTest$FakeEmail.class
 edu\univ\lms\borrow\BorrowingRestrictionTest.class
+edu\univ\lms\domain\MediaItemTest$FakeMediaItem.class
 edu\univ\lms\repository\BorrowingRepositoryTest.class
 edu\univ\lms\service\impl\InMemoryUserManagementServiceTest.class
 edu\univ\lms\domain\MediaItemTest.class

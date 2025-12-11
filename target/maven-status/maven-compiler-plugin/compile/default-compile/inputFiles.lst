@@ -1,4 +1,5 @@
 C:\Users\dell\Desktop\Software-Library-system\src\main\java\edu\univ\lms\App.java
+C:\Users\dell\Desktop\Software-Library-system\src\main\java\edu\univ\lms\borrow\package-info.java
 C:\Users\dell\Desktop\Software-Library-system\src\main\java\edu\univ\lms\domain\Book.java
 C:\Users\dell\Desktop\Software-Library-system\src\main\java\edu\univ\lms\domain\Borrowing.java
 C:\Users\dell\Desktop\Software-Library-system\src\main\java\edu\univ\lms\domain\CD.java
@@ -6,12 +7,17 @@ C:\Users\dell\Desktop\Software-Library-system\src\main\java\edu\univ\lms\domain\
 C:\Users\dell\Desktop\Software-Library-system\src\main\java\edu\univ\lms\domain\Fine.java
 C:\Users\dell\Desktop\Software-Library-system\src\main\java\edu\univ\lms\domain\MediaItem.java
 C:\Users\dell\Desktop\Software-Library-system\src\main\java\edu\univ\lms\domain\OverdueReport.java
+C:\Users\dell\Desktop\Software-Library-system\src\main\java\edu\univ\lms\domain\package-info.java
 C:\Users\dell\Desktop\Software-Library-system\src\main\java\edu\univ\lms\domain\User.java
 C:\Users\dell\Desktop\Software-Library-system\src\main\java\edu\univ\lms\observer\EmailNotifier.java
 C:\Users\dell\Desktop\Software-Library-system\src\main\java\edu\univ\lms\observer\Observer.java
+C:\Users\dell\Desktop\Software-Library-system\src\main\java\edu\univ\lms\observer\package-info.java
+C:\Users\dell\Desktop\Software-Library-system\src\main\java\edu\univ\lms\package-info.java
+C:\Users\dell\Desktop\Software-Library-system\src\main\java\edu\univ\lms\reminder\package-info.java
 C:\Users\dell\Desktop\Software-Library-system\src\main\java\edu\univ\lms\repository\BookRepository.java
 C:\Users\dell\Desktop\Software-Library-system\src\main\java\edu\univ\lms\repository\BorrowingRepository.java
 C:\Users\dell\Desktop\Software-Library-system\src\main\java\edu\univ\lms\repository\MediaRepository.java
+C:\Users\dell\Desktop\Software-Library-system\src\main\java\edu\univ\lms\repository\package-info.java
 C:\Users\dell\Desktop\Software-Library-system\src\main\java\edu\univ\lms\repository\UserRepository.java
 C:\Users\dell\Desktop\Software-Library-system\src\main\java\edu\univ\lms\service\AuthService.java
 C:\Users\dell\Desktop\Software-Library-system\src\main\java\edu\univ\lms\service\BorrowingService.java
@@ -20,6 +26,7 @@ C:\Users\dell\Desktop\Software-Library-system\src\main\java\edu\univ\lms\service
 C:\Users\dell\Desktop\Software-Library-system\src\main\java\edu\univ\lms\service\fine\CDFineStrategy.java
 C:\Users\dell\Desktop\Software-Library-system\src\main\java\edu\univ\lms\service\fine\DVDFineStrategy.java
 C:\Users\dell\Desktop\Software-Library-system\src\main\java\edu\univ\lms\service\fine\FineStrategy.java
+C:\Users\dell\Desktop\Software-Library-system\src\main\java\edu\univ\lms\service\fine\package-info.java
 C:\Users\dell\Desktop\Software-Library-system\src\main\java\edu\univ\lms\service\FineService.java
 C:\Users\dell\Desktop\Software-Library-system\src\main\java\edu\univ\lms\service\impl\InMemoryAuthService.java
 C:\Users\dell\Desktop\Software-Library-system\src\main\java\edu\univ\lms\service\impl\InMemoryBorrowingService.java
@@ -27,7 +34,9 @@ C:\Users\dell\Desktop\Software-Library-system\src\main\java\edu\univ\lms\service
 C:\Users\dell\Desktop\Software-Library-system\src\main\java\edu\univ\lms\service\impl\InMemoryLibraryService.java
 C:\Users\dell\Desktop\Software-Library-system\src\main\java\edu\univ\lms\service\impl\InMemoryReminderService.java
 C:\Users\dell\Desktop\Software-Library-system\src\main\java\edu\univ\lms\service\impl\InMemoryUserManagementService.java
+C:\Users\dell\Desktop\Software-Library-system\src\main\java\edu\univ\lms\service\impl\package-info.java
 C:\Users\dell\Desktop\Software-Library-system\src\main\java\edu\univ\lms\service\impl\RealEmailService.java
 C:\Users\dell\Desktop\Software-Library-system\src\main\java\edu\univ\lms\service\LibraryService.java
+C:\Users\dell\Desktop\Software-Library-system\src\main\java\edu\univ\lms\service\package-info.java
 C:\Users\dell\Desktop\Software-Library-system\src\main\java\edu\univ\lms\service\ReminderService.java
 C:\Users\dell\Desktop\Software-Library-system\src\main\java\edu\univ\lms\service\UserManagementService.java

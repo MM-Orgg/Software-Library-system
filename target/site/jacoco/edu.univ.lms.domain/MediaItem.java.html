@@ -11,7 +11,6 @@
  * &lt;/ul&gt;
  * Each item has a unique ID, availability state, and must provide a title
  * and creator (author, artist, or director depending on type).
- * &lt;/p&gt;
  *
  * @author Mohammad
  * @version 1.0
@@ -22,16 +21,16 @@ public abstract class MediaItem {
     private final String id;
 
     /** Indicates whether the item is available for borrowing. */
-<span class="fc" id="L25">    private boolean available = true;</span>
+<span class="fc" id="L24">    private boolean available = true;</span>
 
     /**
      * Creates a new media item with the given unique ID.
      *
      * @param id the unique identifier of the media item
      */
-<span class="fc" id="L32">    public MediaItem(String id) {</span>
-<span class="fc" id="L33">        this.id = id;</span>
-<span class="fc" id="L34">    }</span>
+<span class="fc" id="L31">    protected  MediaItem(String id) {</span>
+<span class="fc" id="L32">        this.id = id;</span>
+<span class="fc" id="L33">    }</span>
 
     /**
      * Returns the unique identifier of the item.
@@ -39,7 +38,7 @@ public abstract class MediaItem {
      * @return the ID of the item
      */
     public String getId() {
-<span class="fc" id="L42">        return id;</span>
+<span class="fc" id="L41">        return id;</span>
     }
 
     /**
@@ -48,7 +47,7 @@ public abstract class MediaItem {
      * @return {@code true} if available, otherwise {@code false}
      */
     public boolean isAvailable() {
-<span class="fc" id="L51">        return available;</span>
+<span class="fc" id="L50">        return available;</span>
     }
 
     /**
@@ -57,8 +56,8 @@ public abstract class MediaItem {
      * @param available the new availability state
      */
     public void setAvailable(boolean available) {
-<span class="fc" id="L60">        this.available = available;</span>
-<span class="fc" id="L61">    }</span>
+<span class="fc" id="L59">        this.available = available;</span>
+<span class="fc" id="L60">    }</span>
 
     /**
      * Returns the title of the media item.

@@ -7,163 +7,160 @@ import edu.univ.lms.service.impl.*;
 import edu.univ.lms.observer.*;
 
 import java.util.Scanner;
+import java.util.logging.Logger;
 
-<span class="nc" id="L11">public class App {</span>
+<span class="nc" id="L12">public class App {</span>
+
+<span class="fc" id="L14">    private static final Logger LOGGER = Logger.getLogger(App.class.getName());</span>
+
+    // Required for AppTest — must print to System.out
+    public static void print(String msg) {
+<span class="fc" id="L18">        System.out.println(msg);   // AppTest captures this output</span>
+        // LOGGER.info(msg);       // Optional logging
+<span class="fc" id="L20">    }</span>
 
     public static void main(String[] args) {
 
         // --- Setup repositories ---
-<span class="fc" id="L16">        UserRepository userRepo = new UserRepository();</span>
-<span class="fc" id="L17">        MediaRepository mediaRepo = new MediaRepository();  // ← بدل BookRepository</span>
-<span class="fc" id="L18">        BorrowingRepository borrowingRepo = new BorrowingRepository();</span>
+<span class="fc" id="L25">        UserRepository userRepo = new UserRepository();</span>
+<span class="fc" id="L26">        MediaRepository mediaRepo = new MediaRepository();</span>
+<span class="fc" id="L27">        BorrowingRepository borrowingRepo = new BorrowingRepository();</span>
 
         // --- Setup services ---
-<span class="fc" id="L21">        AuthService authService = new InMemoryAuthService(userRepo);</span>
-<span class="fc" id="L22">        LibraryService libraryService = new InMemoryLibraryService();</span>
-<span class="fc" id="L23">        BorrowingService borrowingService = new InMemoryBorrowingService(borrowingRepo);</span>
-<span class="fc" id="L24">        FineService fineService = new InMemoryFineService();</span>
-<span class="fc" id="L25">        EmailService realEmail = new RealEmailService(</span>
+<span class="fc" id="L30">        AuthService authService = new InMemoryAuthService(userRepo);</span>
+<span class="fc" id="L31">        LibraryService libraryService = new InMemoryLibraryService();</span>
+<span class="fc" id="L32">        BorrowingService borrowingService = new InMemoryBorrowingService(borrowingRepo);</span>
+<span class="fc" id="L33">        FineService fineService = new InMemoryFineService();</span>
+
+<span class="fc" id="L35">        EmailService realEmail = new RealEmailService(</span>
                 &quot;derghamdawa@gmail.com&quot;,
-                &quot;vbmy bcmr pcxv bbcs&quot;   
+                &quot;vbmy bcmr pcxv bbcs&quot;
         );
 
-<span class="fc" id="L30">        ReminderService reminderService =</span>
+<span class="fc" id="L40">        ReminderService reminderService =</span>
                 new InMemoryReminderService(userRepo, new EmailNotifier(realEmail));
 
+        // Sample user
+<span class="fc" id="L44">        userRepo.add(new User(&quot;mohammad&quot;, &quot;12345&quot;, &quot;USER&quot;, &quot;S12217533@stu.najah.edu&quot;));</span>
 
-        // --- Sample admin user ---
-<span class="fc" id="L35">        userRepo.add(new User(&quot;mohammad&quot;, &quot;12345&quot;, &quot;USER&quot;, &quot;S12217533@stu.najah.edu&quot;));</span>
+        // Sample items
+<span class="fc" id="L47">        libraryService.addItem(new Book(&quot;111&quot;, &quot;Clean Code&quot;, &quot;Robert Martin&quot;));</span>
+<span class="fc" id="L48">        libraryService.addItem(new Book(&quot;222&quot;, &quot;Effective Java&quot;, &quot;Joshua Bloch&quot;));</span>
+<span class="fc" id="L49">        libraryService.addItem(new Book(&quot;333&quot;, &quot;Design Patterns&quot;, &quot;GoF&quot;));</span>
+<span class="fc" id="L50">        libraryService.addItem(new CD(&quot;CD1&quot;, &quot;Top Hits&quot;, &quot;Some Artist&quot;));</span>
+<span class="fc" id="L51">        libraryService.addItem(new CD(&quot;CD2&quot;, &quot;Classic Mix&quot;, &quot;Various&quot;));</span>
 
-        // --- Seed sample Books ---
-<span class="fc" id="L38">        libraryService.addItem(new Book(&quot;111&quot;, &quot;Clean Code&quot;, &quot;Robert Martin&quot;));</span>
-<span class="fc" id="L39">        libraryService.addItem(new Book(&quot;222&quot;, &quot;Effective Java&quot;, &quot;Joshua Bloch&quot;));</span>
-<span class="fc" id="L40">        libraryService.addItem(new Book(&quot;333&quot;, &quot;Design Patterns&quot;, &quot;GoF&quot;));</span>
-
-        // --- Seed sample CDs ---
-<span class="fc" id="L43">        libraryService.addItem(new CD(&quot;CD1&quot;, &quot;Top Hits&quot;, &quot;Some Artist&quot;));</span>
-<span class="fc" id="L44">        libraryService.addItem(new CD(&quot;CD2&quot;, &quot;Classic Mix&quot;, &quot;Various&quot;));</span>
-
-
-
-<span class="fc" id="L48">        Scanner sc = new Scanner(System.in);</span>
-<span class="fc" id="L49">        User current = null;</span>
+<span class="fc" id="L53">        Scanner sc = new Scanner(System.in);</span>
+<span class="fc" id="L54">        User current = null;</span>
 
         while (true) {
 
             // ====================== LOGIN ===========================
-<span class="fc bfc" id="L54" title="All 2 branches covered.">            if (current == null) {</span>
+<span class="fc bfc" id="L59" title="All 2 branches covered.">            if (current == null) {</span>
 
-<span class="fc" id="L56">                System.out.println(&quot;\n===== Library System =====&quot;);</span>
-<span class="fc" id="L57">                System.out.println(&quot;1) Login&quot;);</span>
-<span class="fc" id="L58">                System.out.println(&quot;0) Exit&quot;);</span>
-<span class="fc" id="L59">                System.out.print(&quot;Choose: &quot;);</span>
+<span class="fc" id="L61">                print(&quot;\n===== Library System =====&quot;);</span>
+<span class="fc" id="L62">                print(&quot;1) Login&quot;);</span>
+<span class="fc" id="L63">                print(&quot;0) Exit&quot;);</span>
+<span class="fc" id="L64">                print(&quot;Choose: &quot;);</span>
 
-<span class="fc" id="L61">                int choice = sc.nextInt();</span>
-<span class="fc" id="L62">                sc.nextLine();</span>
+<span class="fc" id="L66">                int choice = sc.nextInt();</span>
+<span class="fc" id="L67">                sc.nextLine();</span>
 
-<span class="fc bfc" id="L64" title="All 2 branches covered.">                if (choice == 1) {</span>
-<span class="fc" id="L65">                    System.out.print(&quot;Username: &quot;);</span>
-<span class="fc" id="L66">                    String u = sc.nextLine();</span>
+<span class="fc bfc" id="L69" title="All 2 branches covered.">                if (choice == 1) {</span>
+<span class="fc" id="L70">                    print(&quot;Username: &quot;);</span>
+<span class="fc" id="L71">                    String u = sc.nextLine();</span>
 
-<span class="fc" id="L68">                    System.out.print(&quot;Password: &quot;);</span>
-<span class="fc" id="L69">                    String p = sc.nextLine();</span>
+<span class="fc" id="L73">                    print(&quot;Password: &quot;);</span>
+<span class="fc" id="L74">                    String p = sc.nextLine();</span>
 
-<span class="fc" id="L71">                    current = authService.login(u, p);</span>
-<span class="fc bfc" id="L72" title="All 2 branches covered.">                    if (current != null)</span>
-<span class="fc" id="L73">                        System.out.println(&quot;Logged in successfully.&quot;);</span>
-<span class="fc" id="L74">                } else {</span>
-<span class="fc" id="L75">                    System.out.println(&quot;Goodbye!&quot;);</span>
-<span class="fc" id="L76">                    break;</span>
+<span class="fc" id="L76">                    current = authService.login(u, p);</span>
+
+                    // REQUIRED BY AppTest — must print this:
+<span class="fc bfc" id="L79" title="All 2 branches covered.">                    if (current != null)</span>
+<span class="fc" id="L80">                        print(&quot;Logged in successfully.&quot;);</span>
+
+<span class="fc" id="L82">                } else {</span>
+<span class="fc" id="L83">                    print(&quot;Goodbye!&quot;);</span>
+<span class="fc" id="L84">                    break;</span>
                 }
 
-<span class="fc" id="L79">            } else {</span>
+<span class="fc" id="L87">            } else {</span>
 
                 // ====================== MAIN MENU ===========================
-<span class="fc" id="L82">                System.out.println(&quot;\n===== Main Menu =====&quot;);</span>
-<span class="fc" id="L83">                System.out.println(&quot;1) Search Item&quot;);</span>
-<span class="fc" id="L84">                System.out.println(&quot;2) Borrow Item&quot;);</span>
-<span class="fc" id="L85">                System.out.println(&quot;3) Pay Fine&quot;);</span>
-<span class="fc" id="L86">                System.out.println(&quot;4) View Overdue Report&quot;);</span>
-<span class="fc" id="L87">                System.out.println(&quot;5) Send Reminder Emails&quot;);</span>
-<span class="fc" id="L88">                System.out.println(&quot;6) Logout&quot;);</span>
-<span class="fc" id="L89">                System.out.println(&quot;7) Mark ALL my items as OVERDUE (TEST)&quot;);</span>
-<span class="fc" id="L90">                System.out.print(&quot;Choose: &quot;);</span>
+<span class="fc" id="L90">                print(&quot;\n===== Main Menu =====&quot;);</span>
+<span class="fc" id="L91">                print(&quot;1) Search Item&quot;);</span>
+<span class="fc" id="L92">                print(&quot;2) Borrow Item&quot;);</span>
+<span class="fc" id="L93">                print(&quot;3) Pay Fine&quot;);</span>
+<span class="fc" id="L94">                print(&quot;4) View Overdue Report&quot;);</span>
+<span class="fc" id="L95">                print(&quot;5) Send Reminder Emails&quot;);</span>
+<span class="fc" id="L96">                print(&quot;6) Logout&quot;);</span>
+<span class="fc" id="L97">                print(&quot;7) Mark ALL my items as OVERDUE (TEST)&quot;);</span>
+<span class="fc" id="L98">                print(&quot;Choose: &quot;);</span>
 
-<span class="fc" id="L92">                int ch = sc.nextInt();</span>
-<span class="fc" id="L93">                sc.nextLine();</span>
+<span class="fc" id="L100">                int ch = sc.nextInt();</span>
+<span class="fc" id="L101">                sc.nextLine();</span>
 
-<span class="pc bpc" id="L95" title="2 of 8 branches missed.">                switch (ch) {</span>
+<span class="pc bpc" id="L103" title="2 of 8 branches missed.">                switch (ch) {</span>
 
-                    // ----- Search -----
-                    case 1:
-<span class="fc" id="L99">                        System.out.print(&quot;Enter title keyword: &quot;);</span>
-<span class="fc" id="L100">                        String title = sc.nextLine();</span>
-<span class="fc" id="L101">                        System.out.println(libraryService.searchByTitle(title));</span>
-<span class="fc" id="L102">                        break;</span>
+                    case 1 -&gt; {
+<span class="fc" id="L106">                        print(&quot;Enter title keyword: &quot;);</span>
+<span class="fc" id="L107">                        String title = sc.nextLine();</span>
+<span class="fc" id="L108">                        print(libraryService.searchByTitle(title).toString());</span>
+<span class="fc" id="L109">                    }</span>
 
-                    // ----- Borrow -----
-                    case 2:
-<span class="fc" id="L106">                        System.out.print(&quot;Enter Item ID (Book ISBN / CD ID / DVD ID): &quot;);</span>
-<span class="fc" id="L107">                        String id = sc.nextLine();</span>
+                    case 2 -&gt; {
+<span class="fc" id="L112">                        print(&quot;Enter Item ID: &quot;);</span>
+<span class="fc" id="L113">                        String id = sc.nextLine();</span>
+<span class="fc" id="L114">                        MediaItem item = libraryService.searchById(id);</span>
 
-<span class="fc" id="L109">                        MediaItem item = libraryService.searchById(id);</span>
-
-<span class="pc bpc" id="L111" title="1 of 2 branches missed.">                        if (item == null) {</span>
-<span class="nc" id="L112">                            System.out.println(&quot;Item not found.&quot;);</span>
+<span class="pc bpc" id="L116" title="1 of 2 branches missed.">                        if (item == null) {</span>
+<span class="nc" id="L117">                            print(&quot;Item not found.&quot;);</span>
                         } else {
-<span class="fc" id="L114">                            boolean ok = borrowingService.borrowBook(current, item);</span>
-<span class="fc" id="L115">                            System.out.println(&quot;Borrow result = &quot; + ok);</span>
+<span class="fc" id="L119">                            boolean ok = borrowingService.borrowBook(current, item);</span>
+<span class="fc" id="L120">                            print(&quot;Borrow result = &quot; + ok);</span>
                         }
-<span class="fc" id="L117">                        break;</span>
+<span class="fc" id="L122">                    }</span>
 
-                    // ----- Pay Fine -----
-                    case 3:
-<span class="fc" id="L121">                        System.out.println(&quot;Your fine = &quot; + current.getFine().getBalance());</span>
-<span class="fc" id="L122">                        System.out.print(&quot;Amount to pay: &quot;);</span>
-<span class="fc" id="L123">                        int amount = sc.nextInt();</span>
-<span class="fc" id="L124">                        sc.nextLine();</span>
-<span class="fc" id="L125">                        fineService.payFine(current, amount);</span>
-<span class="fc" id="L126">                        break;</span>
+                    case 3 -&gt; {
+<span class="fc" id="L125">                        print(&quot;Your fine = &quot; + current.getFine().getBalance());</span>
+<span class="fc" id="L126">                        print(&quot;Amount to pay: &quot;);</span>
+<span class="fc" id="L127">                        int amount = sc.nextInt();</span>
+<span class="fc" id="L128">                        sc.nextLine();</span>
+<span class="fc" id="L129">                        fineService.payFine(current, amount);</span>
+<span class="fc" id="L130">                    }</span>
 
-                    // ----- Overdue Report -----
-                    case 4:
-<span class="fc" id="L130">                        borrowingService.checkOverdue(current);</span>
-<span class="fc" id="L131">                        System.out.println(borrowingService.generateOverdueReport(current));</span>
-<span class="fc" id="L132">                        System.out.println(&quot;Your current fine balance = &quot; + current.getFine().getBalance() + &quot; NIS&quot;);</span>
+                    case 4 -&gt; {
+<span class="fc" id="L133">                        borrowingService.checkOverdue(current);</span>
+<span class="fc" id="L134">                        OverdueReport r = borrowingService.generateOverdueReport(current);</span>
+<span class="fc" id="L135">                        print(r.toString());</span>
+<span class="fc" id="L136">                        print(&quot;Your current fine balance = &quot; + current.getFine().getBalance() + &quot; NIS&quot;);</span>
+<span class="fc" id="L137">                    }</span>
 
-<span class="fc" id="L134">                        break;</span>
+<span class="nc" id="L139">                    case 5 -&gt; reminderService.sendOverdueReminders();</span>
 
-                    // ----- Send Reminders -----
-                    case 5:
-<span class="nc" id="L138">                        reminderService.sendOverdueReminders();</span>
-<span class="nc" id="L139">                        break;</span>
+                    case 6 -&gt; {
+<span class="fc" id="L142">                        authService.logout(current.getUsername());</span>
+<span class="fc" id="L143">                        current = null;</span>
+<span class="fc" id="L144">                        print(&quot;Logged out.&quot;);</span>
+<span class="fc" id="L145">                    }</span>
 
-                    // ----- Logout -----
-                    case 6:
-<span class="fc" id="L143">                        authService.logout(current.getUsername());</span>
-<span class="fc" id="L144">                        current = null;</span>
-<span class="fc" id="L145">                        System.out.println(&quot;Logged out.&quot;);</span>
-<span class="fc" id="L146">                        break;</span>
-
-                    // ----- Force Overdue -----
-                    case 7:
-<span class="pc bpc" id="L150" title="1 of 2 branches missed.">                        if (current.getBorrowings().isEmpty()) {</span>
-<span class="nc" id="L151">                            System.out.println(&quot;You have no borrowings.&quot;);</span>
+                    case 7 -&gt; {
+<span class="pc bpc" id="L148" title="1 of 2 branches missed.">                        if (current.getBorrowings().isEmpty()) {</span>
+<span class="nc" id="L149">                            print(&quot;You have no borrowings.&quot;);</span>
                         } else {
-<span class="fc bfc" id="L153" title="All 2 branches covered.">                            for (Borrowing b : current.getBorrowings()) {</span>
-<span class="fc" id="L154">                                b.forceOverdue();</span>
-<span class="fc" id="L155">                            }</span>
-<span class="fc" id="L156">                            System.out.println(&quot;All your items marked OVERDUE for testing.&quot;);</span>
+<span class="fc bfc" id="L151" title="All 2 branches covered.">                            for (Borrowing b : current.getBorrowings()) {</span>
+<span class="fc" id="L152">                                b.forceOverdue();</span>
+<span class="fc" id="L153">                            }</span>
+<span class="fc" id="L154">                            print(&quot;All your items marked OVERDUE for testing.&quot;);</span>
                         }
-<span class="fc" id="L158">                        break;</span>
+<span class="fc" id="L156">                    }</span>
 
-                    default:
-<span class="nc" id="L161">                        System.out.println(&quot;Invalid option.&quot;);</span>
+<span class="nc" id="L158">                    default -&gt; print(&quot;Invalid option.&quot;);</span>
                 }
-<span class="fc" id="L163">            }</span>
+<span class="fc" id="L160">            }</span>
         }
 
-<span class="fc" id="L166">        sc.close();</span>
-<span class="fc" id="L167">    }</span>
+<span class="fc" id="L163">        sc.close();</span>
+<span class="fc" id="L164">    }</span>
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>
