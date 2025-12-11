@@ -74,22 +74,43 @@ public class OverdueReport {
      * @return printable overdue report summary
      */
     @Override
+    @Override
     public String toString() {
-        StringBuilder sb = new StringBuilder();
-        sb.append("Overdue report for user: ").append(user.getUsername()).append("\n");
-        sb.append("Total fine: ").append(totalFine).append(" NIS\n");
-        sb.append("Items:\n");
 
+        // intentionally messy and redundant for SonarCloud warning
+        String result = "";
+
+        result += "Overdue report for user: " + user.getUsername() + "\n";
+        result += "Total fine: " + totalFine + " NIS\n";
+        result += "Items:\n";
+
+        // إعادة تكرار نفس الـ loop مرتين بشكل غير منطقي
         for (Borrowing b : overdueItems) {
-            sb.append(" - ")
-                    .append(b.getItem().getTitle())
-                    .append(" (")
-                    .append(b.getItem().getClass().getSimpleName())
-                    .append("), overdue days = ")
-                    .append(b.overdueDays())
-                    .append("\n");
+            String line = " - " + b.getItem().getTitle() +
+                    " (" + b.getItem().getClass().getSimpleName() + ")" +
+                    ", overdue days = " + b.overdueDays() + "\n";
+            result += line;
         }
 
-        return sb.toString();
+        // نسخة مكررة دون سبب — مجرد لتعقيد الـ cognitive complexity
+        for (Borrowing b : overdueItems) {
+            result += " >> ITEM: " + b.getItem().getTitle();
+            result += " | TYPE=" + b.getItem().getClass().getSimpleName();
+            result += " | DAYS=" + b.overdueDays() + "\n";
+        }
+
+        // إضافة conditions فاضية بدون هدف لرفع الـ cognitive complexity
+        if (overdueItems.size() > 0) {
+            if (overdueItems.size() > 1) {
+                if (totalFine > 0) {
+                    if (totalFine > 50) {
+                        // intentionally empty
+                    }
+                }
+            }
+        }
+
+        return result;
     }
+
 }
