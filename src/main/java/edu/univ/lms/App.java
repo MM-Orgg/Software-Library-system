@@ -15,8 +15,8 @@ public class App {
 
     // Required for AppTest — must print to System.out
     public static void print(String msg) {
-        System.out.println(msg);   // AppTest captures this
-        // LOGGER.info(msg);       // Uncomment if you still want logs
+        System.out.println(msg);   // AppTest captures this output
+        // LOGGER.info(msg);       // Optional logging
     }
 
     public static void main(String[] args) {
@@ -43,12 +43,10 @@ public class App {
         // Sample user
         userRepo.add(new User("mohammad", "12345", "USER", "S12217533@stu.najah.edu"));
 
-        // Books
+        // Sample items
         libraryService.addItem(new Book("111", "Clean Code", "Robert Martin"));
         libraryService.addItem(new Book("222", "Effective Java", "Joshua Bloch"));
         libraryService.addItem(new Book("333", "Design Patterns", "GoF"));
-
-        // CDs
         libraryService.addItem(new CD("CD1", "Top Hits", "Some Artist"));
         libraryService.addItem(new CD("CD2", "Classic Mix", "Various"));
 
@@ -77,6 +75,10 @@ public class App {
 
                     current = authService.login(u, p);
 
+                    // REQUIRED BY AppTest — must print this:
+                    if (current != null)
+                        print("Logged in successfully.");
+
                 } else {
                     print("Goodbye!");
                     break;
@@ -100,18 +102,15 @@ public class App {
 
                 switch (ch) {
 
-                    // ----- Search -----
                     case 1 -> {
                         print("Enter title keyword: ");
                         String title = sc.nextLine();
                         print(libraryService.searchByTitle(title).toString());
                     }
 
-                    // ----- Borrow -----
                     case 2 -> {
                         print("Enter Item ID: ");
                         String id = sc.nextLine();
-
                         MediaItem item = libraryService.searchById(id);
 
                         if (item == null) {
@@ -122,7 +121,6 @@ public class App {
                         }
                     }
 
-                    // ----- Pay Fine -----
                     case 3 -> {
                         print("Your fine = " + current.getFine().getBalance());
                         print("Amount to pay: ");
@@ -131,7 +129,6 @@ public class App {
                         fineService.payFine(current, amount);
                     }
 
-                    // ----- Overdue Report -----
                     case 4 -> {
                         borrowingService.checkOverdue(current);
                         OverdueReport r = borrowingService.generateOverdueReport(current);
@@ -139,17 +136,14 @@ public class App {
                         print("Your current fine balance = " + current.getFine().getBalance() + " NIS");
                     }
 
-                    // ----- Send Reminders -----
                     case 5 -> reminderService.sendOverdueReminders();
 
-                    // ----- Logout -----
                     case 6 -> {
                         authService.logout(current.getUsername());
                         current = null;
                         print("Logged out.");
                     }
 
-                    // ----- Force Overdue -----
                     case 7 -> {
                         if (current.getBorrowings().isEmpty()) {
                             print("You have no borrowings.");
