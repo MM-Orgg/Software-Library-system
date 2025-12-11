@@ -74,7 +74,6 @@ public class OverdueReport {
      * @return printable overdue report summary
      */
     @Override
-    @Override
     public String toString() {
 
         // intentionally messy and redundant for SonarCloud warning
