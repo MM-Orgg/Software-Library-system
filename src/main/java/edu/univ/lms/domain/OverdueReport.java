@@ -94,14 +94,10 @@ public class OverdueReport {
             result += " | DAYS=" + b.overdueDays() + "\n";
         }
 
-        if (overdueItems.size() > 0) {
-            if (overdueItems.size() > 1) {
-                if (totalFine > 0) {
-                    if (totalFine > 50) {
-                    }
-                }
-            }
+        if (overdueItems.size() > 1 && totalFine > 50) {
+            result += "";
         }
+
 
         return result;
     }
