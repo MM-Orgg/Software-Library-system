@@ -11,122 +11,13 @@ import java.util.logging.Logger;
 
 public class App {
 
-    // ------------------------- TEST MODE FLAG -------------------------
-    public static boolean TEST_MODE = false;
-
     private static final Logger LOGGER = Logger.getLogger(App.class.getName());
 
-    private static void print(String msg) {
-        if (TEST_MODE) {
-            System.out.println(msg);
-        } else {
-            LOGGER.info(msg);
-        }
+    // Required for AppTest — must print to System.out
+    public static void print(String msg) {
+        System.out.println(msg);   // AppTest captures this
+        // LOGGER.info(msg);       // Uncomment if you still want logs
     }
-
-    private static int readInt(Scanner sc) {
-        if (!sc.hasNextInt()) return -1;
-        return sc.nextInt();
-    }
-
-    private static void showLoginMenu() {
-        print("\n===== Library System =====");
-        print("1) Login");
-        print("0) Exit");
-        print("Choose: ");
-    }
-
-    private static void showMainMenu() {
-        print("\n===== Main Menu =====");
-        print("1) Search Item");
-        print("2) Borrow Item");
-        print("3) Pay Fine");
-        print("4) View Overdue Report");
-        print("5) Send Reminder Emails");
-        print("6) Logout");
-        print("7) Mark ALL my items as OVERDUE (TEST)");
-        print("Choose: ");
-    }
-
-    private static User handleLogin(Scanner sc, AuthService authService) {
-        print("Username: ");
-        sc.nextLine();
-        String u = sc.nextLine();
-
-        print("Password: ");
-        String p = sc.nextLine();
-
-        User current = authService.login(u, p);
-        if (current != null) print("Logged in successfully.");
-
-        return current;
-    }
-
-    private static void handleMainMenuActions(int ch, Scanner sc,
-                                              User current,
-                                              LibraryService libraryService,
-                                              BorrowingService borrowingService,
-                                              FineService fineService,
-                                              ReminderService reminderService,
-                                              AuthService authService) {
-
-        switch (ch) {
-
-            case 1 -> {
-                print("Enter title keyword: ");
-                sc.nextLine();
-                String title = sc.nextLine();
-                print(libraryService.searchByTitle(title).toString());
-            }
-
-            case 2 -> {
-                print("Enter Item ID: ");
-                sc.nextLine();
-                String id = sc.nextLine();
-                MediaItem item = libraryService.searchById(id);
-
-                if (item == null) {
-                    print("Item not found.");
-                } else {
-                    boolean ok = borrowingService.borrowBook(current, item);
-                    print("Borrow result = " + ok);
-                }
-            }
-
-            case 3 -> {
-                print("Your fine = " + current.getFine().getBalance());
-                print("Amount to pay: ");
-                int amount = readInt(sc);
-                fineService.payFine(current, amount);
-            }
-
-            case 4 -> {
-                borrowingService.checkOverdue(current);
-                print(borrowingService.generateOverdueReport(current).toString());
-                print("Your current fine balance = " + current.getFine().getBalance() + " NIS");
-            }
-
-            case 5 -> reminderService.sendOverdueReminders();
-
-            case 6 -> {
-                authService.logout(current.getUsername());
-                print("Logged out.");
-            }
-
-            case 7 -> {
-                if (current.getBorrowings().isEmpty()) {
-                    print("You have no borrowings.");
-                } else {
-                    for (Borrowing b : current.getBorrowings()) b.forceOverdue();
-                    print("All your items marked OVERDUE for testing.");
-                }
-            }
-
-            default -> print("Invalid option.");
-        }
-    }
-
-    // ------------------------- MAIN -------------------------
 
     public static void main(String[] args) {
 
@@ -140,6 +31,7 @@ public class App {
         LibraryService libraryService = new InMemoryLibraryService();
         BorrowingService borrowingService = new InMemoryBorrowingService(borrowingRepo);
         FineService fineService = new InMemoryFineService();
+
         EmailService realEmail = new RealEmailService(
                 "derghamdawa@gmail.com",
                 "vbmy bcmr pcxv bbcs"
@@ -148,13 +40,15 @@ public class App {
         ReminderService reminderService =
                 new InMemoryReminderService(userRepo, new EmailNotifier(realEmail));
 
-        // --- Sample user ---
+        // Sample user
         userRepo.add(new User("mohammad", "12345", "USER", "S12217533@stu.najah.edu"));
 
-        // --- Seed media ---
+        // Books
         libraryService.addItem(new Book("111", "Clean Code", "Robert Martin"));
         libraryService.addItem(new Book("222", "Effective Java", "Joshua Bloch"));
         libraryService.addItem(new Book("333", "Design Patterns", "GoF"));
+
+        // CDs
         libraryService.addItem(new CD("CD1", "Top Hits", "Some Artist"));
         libraryService.addItem(new CD("CD2", "Classic Mix", "Various"));
 
@@ -163,13 +57,26 @@ public class App {
 
         while (true) {
 
+            // ====================== LOGIN ===========================
             if (current == null) {
 
-                showLoginMenu();
-                int choice = readInt(sc);
+                print("\n===== Library System =====");
+                print("1) Login");
+                print("0) Exit");
+                print("Choose: ");
+
+                int choice = sc.nextInt();
+                sc.nextLine();
 
                 if (choice == 1) {
-                    current = handleLogin(sc, authService);
+                    print("Username: ");
+                    String u = sc.nextLine();
+
+                    print("Password: ");
+                    String p = sc.nextLine();
+
+                    current = authService.login(u, p);
+
                 } else {
                     print("Goodbye!");
                     break;
@@ -177,13 +84,85 @@ public class App {
 
             } else {
 
-                showMainMenu();
-                int ch = readInt(sc);
+                // ====================== MAIN MENU ===========================
+                print("\n===== Main Menu =====");
+                print("1) Search Item");
+                print("2) Borrow Item");
+                print("3) Pay Fine");
+                print("4) View Overdue Report");
+                print("5) Send Reminder Emails");
+                print("6) Logout");
+                print("7) Mark ALL my items as OVERDUE (TEST)");
+                print("Choose: ");
 
-                handleMainMenuActions(ch, sc, current, libraryService,
-                        borrowingService, fineService, reminderService, authService);
+                int ch = sc.nextInt();
+                sc.nextLine();
 
-                if (ch == 6) current = null;
+                switch (ch) {
+
+                    // ----- Search -----
+                    case 1 -> {
+                        print("Enter title keyword: ");
+                        String title = sc.nextLine();
+                        print(libraryService.searchByTitle(title).toString());
+                    }
+
+                    // ----- Borrow -----
+                    case 2 -> {
+                        print("Enter Item ID: ");
+                        String id = sc.nextLine();
+
+                        MediaItem item = libraryService.searchById(id);
+
+                        if (item == null) {
+                            print("Item not found.");
+                        } else {
+                            boolean ok = borrowingService.borrowBook(current, item);
+                            print("Borrow result = " + ok);
+                        }
+                    }
+
+                    // ----- Pay Fine -----
+                    case 3 -> {
+                        print("Your fine = " + current.getFine().getBalance());
+                        print("Amount to pay: ");
+                        int amount = sc.nextInt();
+                        sc.nextLine();
+                        fineService.payFine(current, amount);
+                    }
+
+                    // ----- Overdue Report -----
+                    case 4 -> {
+                        borrowingService.checkOverdue(current);
+                        OverdueReport r = borrowingService.generateOverdueReport(current);
+                        print(r.toString());
+                        print("Your current fine balance = " + current.getFine().getBalance() + " NIS");
+                    }
+
+                    // ----- Send Reminders -----
+                    case 5 -> reminderService.sendOverdueReminders();
+
+                    // ----- Logout -----
+                    case 6 -> {
+                        authService.logout(current.getUsername());
+                        current = null;
+                        print("Logged out.");
+                    }
+
+                    // ----- Force Overdue -----
+                    case 7 -> {
+                        if (current.getBorrowings().isEmpty()) {
+                            print("You have no borrowings.");
+                        } else {
+                            for (Borrowing b : current.getBorrowings()) {
+                                b.forceOverdue();
+                            }
+                            print("All your items marked OVERDUE for testing.");
+                        }
+                    }
+
+                    default -> print("Invalid option.");
+                }
             }
         }
 
