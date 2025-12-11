@@ -1,1 +1,0 @@
-packageSearchIndex = [{"l":"All Packages","u":"allpackages-index.html"},{"l":"edu.univ.lms"},{"l":"edu.univ.lms.borrow"},{"l":"edu.univ.lms.domain"},{"l":"edu.univ.lms.observer"},{"l":"edu.univ.lms.reminder"},{"l":"edu.univ.lms.repository"},{"l":"edu.univ.lms.service"},{"l":"edu.univ.lms.service.fine"},{"l":"edu.univ.lms.service.impl"}];updateSearchResults();
