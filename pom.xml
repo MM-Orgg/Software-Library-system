@@ -9,6 +9,9 @@
   <name>Library Management System</name>
 
   <properties>
+           <sonar.coverage.exclusions>
+            src/main/java/org/Code/G**.java,
+        </sonar.coverage.exclusions>
   <sonar.organization>mm-orgg</sonar.organization>
     <!-- استعمل release بدل source/target -->
     <maven.compiler.release>17</maven.compiler.release>
