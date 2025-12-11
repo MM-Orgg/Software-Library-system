@@ -24,7 +24,7 @@ public class App {
         FineService fineService = new InMemoryFineService();
         EmailService realEmail = new RealEmailService(
                 "derghamdawa@gmail.com",
-                "vbmy bcmr pcxv bbcs"     // كلمة المرور التي أعطاها لك جوجل (16 حرف)
+                "vbmy bcmr pcxv bbcs"   
         );
 
         ReminderService reminderService =
