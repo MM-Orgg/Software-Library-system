@@ -9,9 +9,7 @@
   <name>Library Management System</name>
 
   <properties>
-           <properties>
   <sonar.organization>mm-orgg</sonar.organization>
-</properties>
     <!-- استعمل release بدل source/target -->
     <maven.compiler.release>17</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
