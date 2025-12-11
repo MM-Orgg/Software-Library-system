@@ -29,7 +29,7 @@ public abstract class MediaItem {
      *
      * @param id the unique identifier of the media item
      */
-    public MediaItem(String id) {
+    protected  MediaItem(String id) {
         this.id = id;
     }
 
