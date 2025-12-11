@@ -12,7 +12,6 @@ import java.util.List;
  *     <li>The total accumulated fine in NIS</li>
  * </ul>
  * This class is used by the reminder system and during admin checks.
- * </p>
  *
  * @author Mohammad
  * @version 1.0

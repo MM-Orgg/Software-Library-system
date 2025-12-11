@@ -9,6 +9,7 @@ import edu.univ.lms.service.fine.FineStrategy;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.logging.Logger;
 
 /**
  * Simple in-memory implementation of borrowing logic.
@@ -17,6 +18,7 @@ import java.util.List;
  */
 public class InMemoryBorrowingService implements BorrowingService {
 
+    private static final Logger LOGGER = Logger.getLogger(InMemoryBorrowingService.class.getName());
     private final BorrowingRepository repo;
 
     /**
@@ -54,18 +56,18 @@ public class InMemoryBorrowingService implements BorrowingService {
     public boolean borrowBook(User user, MediaItem item) {
 
         if (!item.isAvailable()) {
-            System.out.println("Item is not available.");
+            LOGGER.warning("Item is not available.");
             return false;
         }
 
         if (user.getFine().getBalance() > 0) {
-            System.out.println("You cannot borrow while you have unpaid fines.");
+            LOGGER.warning("You cannot borrow while you have unpaid fines.");
             return false;
         }
 
         for (Borrowing br : user.getBorrowings()) {
             if (br.isOverdue()) {
-                System.out.println("You cannot borrow while you have overdue items.");
+                LOGGER.warning("You cannot borrow while you have overdue items.");
                 return false;
             }
         }

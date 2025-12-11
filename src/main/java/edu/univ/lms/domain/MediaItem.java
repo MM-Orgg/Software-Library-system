@@ -11,7 +11,6 @@ package edu.univ.lms.domain;
  * </ul>
  * Each item has a unique ID, availability state, and must provide a title
  * and creator (author, artist, or director depending on type).
- * </p>
  *
  * @author Mohammad
  * @version 1.0

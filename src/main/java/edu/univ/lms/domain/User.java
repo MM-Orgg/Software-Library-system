@@ -15,7 +15,6 @@ import java.util.List;
  * </ul>
  * Each user also maintains an internal list of {@link Borrowing} records
  * and an associated {@link Fine} object that tracks their outstanding balance.
- * </p>
  *
  * @author Mohammad
  * @version 1.0
